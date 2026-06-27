@@ -104,17 +104,14 @@ def build_executable():
 
     spec_file = create_spec_file()
 
-    # Run PyInstaller
+    # Run PyInstaller (spec file already has these settings)
     cmd = [
         sys.executable,
         "-m",
         "PyInstaller",
-        "--onefile",
-        "--windowed",
-        "--icon=None",
         "--distpath",
         str(DIST_DIR),
-        "--buildpath",
+        "--workpath",
         str(BUILD_DIR),
         str(spec_file),
     ]

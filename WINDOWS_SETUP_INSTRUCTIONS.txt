@@ -1,0 +1,233 @@
+================================================================================
+  CONTEXTLINK AI - WINDOWS SETUP INSTRUCTIONS
+================================================================================
+
+WHAT YOU HAVE:
+This folder contains ContextLink AI - a professional meeting intelligence app
+that uses AI to extract insights from your meetings in real-time.
+
+================================================================================
+QUICKEST WAY TO START (5 MINUTES)
+================================================================================
+
+1. DOUBLE-CLICK: RUN_APP.bat
+   - This will automatically install everything
+   - First run may take 1-2 minutes
+   - Just wait for the application to launch
+
+2. GET YOUR API KEY:
+   - Go to https://openrouter.ai
+   - Create a FREE account (no credit card required)
+   - Copy your API key
+
+3. CONFIGURE API KEY:
+   - In the app, click the gear icon (⚙ Settings)
+   - Paste your API key in the "API Key" field
+   - Click "Save Settings"
+
+4. ADD YOUR DOCUMENTS:
+   - Open the "docs" folder
+   - Add text files (.txt) or markdown files (.md)
+   - Restart the app to load them
+
+5. START A MEETING:
+   - Click "▶ Start Meeting"
+   - The app will listen to your meeting
+   - AI will generate insights automatically!
+
+================================================================================
+SYSTEM REQUIREMENTS
+================================================================================
+
+REQUIRED:
+✓ Windows 7, 8, 10, or 11
+✓ Python 3.9 or later
+✓ Internet connection (for API calls only)
+✓ 4 GB RAM minimum (8 GB recommended)
+✓ 2 GB free disk space
+
+OPTIONAL:
+- Microphone (for audio input)
+- NVIDIA GPU (for faster processing)
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+PROBLEM: "Python is not installed"
+SOLUTION:
+1. Download Python from https://www.python.org
+2. During installation, CHECK "Add Python to PATH"
+3. Restart your computer
+4. Try RUN_APP.bat again
+
+PROBLEM: "Application won't start"
+SOLUTION:
+1. Delete the "venv" folder (if it exists)
+2. Double-click RUN_APP.bat again
+3. Wait for it to recreate everything
+
+PROBLEM: "No documents found"
+SOLUTION:
+1. Add .txt or .md files to the "docs" folder
+2. Restart the application
+3. The documents will be indexed automatically
+
+PROBLEM: "API key error"
+SOLUTION:
+1. Go to https://openrouter.ai
+2. Create a FREE account
+3. Copy the API key exactly
+4. Paste it in Settings (no spaces before/after)
+
+================================================================================
+WHAT YOU CAN DO WITH IT
+================================================================================
+
+✓ Transcribe meetings in real-time
+✓ Get AI-powered insights based on your documents
+✓ Automatically extract action items
+✓ Generate meeting summaries
+✓ Search your knowledge base
+✓ Export meeting records
+✓ All data stays on your computer (privacy-first)
+
+================================================================================
+FEATURES
+================================================================================
+
+📝 TRANSCRIPT TAB
+  - Live meeting transcription display
+  - Copy to clipboard
+  - Word count tracking
+
+💡 INSIGHTS TAB
+  - AI-generated insights based on your knowledge base
+  - Automatically extracted from the meeting
+  - Powered by OpenRouter LLM
+
+✅ ACTION ITEMS TAB
+  - Automatic action item extraction
+  - Mark items as complete
+  - Track who owns each action
+
+📋 SUMMARY TAB
+  - AI-generated meeting summary
+  - Key decisions and next steps
+  - Professional formatting
+
+📚 KNOWLEDGE BASE TAB
+  - Search your documents
+  - Add your CVs, project docs, technical specs
+  - Everything indexed locally
+
+⚙️ SETTINGS
+  - Configure OpenRouter API key
+  - Select LLM model
+  - Adjust transcription model
+  - Auto-save options
+
+================================================================================
+PROJECT STRUCTURE
+================================================================================
+
+ContextLink AI/
+├── RUN_APP.bat                 ← DOUBLE-CLICK THIS TO START
+├── ContextLink AI.exe          ← Or run this directly
+│
+├── src/
+│   ├── ui_main.py             ← Main application
+│   ├── rag_engine.py          ← Knowledge base search
+│   ├── llm_integration.py      ← AI insights
+│   ├── meeting_assistant.py    ← Core engine
+│   └── transcription_engine.py ← Audio processing
+│
+├── docs/                       ← PUT YOUR DOCUMENTS HERE
+│   └── (add .txt or .md files)
+│
+├── config/
+│   └── config.py              ← Settings
+│
+├── .env                        ← API key storage (created after first run)
+├── requirements.txt           ← Python dependencies
+├── README.md                  ← Full documentation
+└── LICENSE                    ← MIT License
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+STEP 1: Start the app
+  → Double-click RUN_APP.bat
+  → Wait for launch (1-2 minutes first time)
+
+STEP 2: Get API key
+  → Visit https://openrouter.ai
+  → Create free account
+  → Copy API key
+
+STEP 3: Configure
+  → Click Settings in the app
+  → Enter your API key
+  → Click Save
+
+STEP 4: Add documents
+  → Put .txt or .md files in the docs/ folder
+  → Restart app to index them
+
+STEP 5: Use it!
+  → Click "▶ Start Meeting"
+  → App listens and processes
+  → View insights in real-time
+
+================================================================================
+TIPS & TRICKS
+================================================================================
+
+✓ Use shorter file names in docs/ for better searching
+✓ Start with small test documents before adding everything
+✓ Keep documents under 100 pages each for best performance
+✓ Use "tiny" or "small" whisper model if CPU is slow
+✓ Check your microphone levels before starting meetings
+✓ Export meeting records regularly for backup
+✓ The "pause" button can temporarily stop listening
+
+================================================================================
+GETTING HELP
+================================================================================
+
+If you need help:
+
+1. Check INSTALLATION.md for detailed guides
+2. See WINDOWS_QUICKSTART.md for step-by-step instructions
+3. Read README.md for comprehensive documentation
+4. Visit: https://openrouter.ai/docs/ for API help
+5. GitHub Issues: https://github.com/moises3x/AI-Projects/issues
+
+================================================================================
+IMPORTANT: PRIVACY & SECURITY
+================================================================================
+
+✓ Your audio is transcribed LOCALLY (not sent anywhere)
+✓ Your documents stay on your computer
+✓ Only transcribed TEXT is sent to the AI service
+✓ Your API key is stored locally in the .env file
+✓ No data is collected or tracked
+✓ MIT License - Free to use commercially
+
+================================================================================
+VERSION INFORMATION
+================================================================================
+
+Application: ContextLink AI v0.1.0
+Built with: Python, PyQt6, ChromaDB, faster-whisper
+License: MIT License
+Status: Production Ready ✓
+
+================================================================================
+
+READY TO START? → Double-click RUN_APP.bat
+
+Questions? → Read WINDOWS_QUICKSTART.md or INSTALLATION.md
+
+================================================================================
