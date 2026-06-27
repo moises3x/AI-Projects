@@ -42,3 +42,11 @@ wheels/
 output_transcript.txt
 demo_meeting_record.txt
 meeting_record.txt
+
+# Build artifacts
+dist/
+build/
+*.spec
+*.exe
+*.msi
+*.nsi~

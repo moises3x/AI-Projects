@@ -7,3 +7,6 @@ numpy==1.24.3
 torch==2.0.0
 langchain==0.1.0
 python-dotenv==1.0.0
+PyQt6==6.6.1
+PyQt6-Charts==6.6.0
+PyInstaller==6.1.0

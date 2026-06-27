@@ -22,21 +22,40 @@ ContextLink AI combines three powerful capabilities:
 
 ```
 ContextLink AI/
-├── docs/                    # Your local knowledge base (PDFs, TXT, MD)
+├── docs/                          # Your local knowledge base (PDFs, TXT, MD)
 ├── config/
-│   └── config.py           # All configuration settings
+│   ├── config.py                 # All configuration settings
+│   └── __init__.py
 ├── src/
-│   ├── rag_engine.py       # RAG search using ChromaDB
+│   ├── rag_engine.py            # RAG search using ChromaDB
 │   ├── transcription_engine.py  # Real-time audio transcription
-│   ├── llm_integration.py  # OpenRouter API integration
-│   └── meeting_assistant.py # Main orchestrator
-├── requirements.txt        # Python dependencies
-└── .env                     # Environment variables (API keys)
+│   ├── llm_integration.py       # OpenRouter API integration
+│   ├── meeting_assistant.py     # Main orchestrator
+│   ├── ui_main.py               # PyQt6 desktop UI
+│   └── __init__.py
+├── build_exe.py                  # Windows executable builder
+├── RUN_APP.bat                   # Windows batch launcher
+├── ContextLink_AI.nsi            # NSIS installer script
+├── requirements.txt              # Python dependencies
+├── .env.example                  # Environment template
+├── INSTALLATION.md               # Detailed setup guide
+└── README.md                     # This file
 ```
 
 ## 🚀 Quick Start
 
-### 1. Clone and Setup
+### Windows (Easiest)
+
+1. **Download and Extract** the project
+2. **Double-click** `RUN_APP.bat`
+3. Wait for dependencies to install (first time only)
+4. ContextLink AI will launch automatically
+
+✨ That's it! No command line needed.
+
+### Manual Setup (All Platforms)
+
+#### 1. Clone and Setup
 
 ```bash
 cd /home/user/AI-Projects
@@ -44,7 +63,7 @@ git clone <this-repo>
 cd ContextLink-AI
 ```
 
-### 2. Install Dependencies
+#### 2. Install Dependencies
 
 ```bash
 python -m venv venv
@@ -52,7 +71,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 3. Configure API Keys
+#### 3. Configure API Keys
 
 Create a `.env` file in the project root:
 
@@ -65,7 +84,7 @@ EOF
 
 Get your OpenRouter API key at: https://openrouter.ai/
 
-### 4. Add Your Knowledge Base
+#### 4. Add Your Knowledge Base
 
 Create a `docs/` folder with your documentation:
 
@@ -77,19 +96,97 @@ cp project_docs.md docs/
 cp technical_specs.pdf docs/
 ```
 
-### 5. Test the RAG Engine
+#### 5. Launch the Application
 
+**With UI (Recommended):**
 ```bash
-python src/rag_engine.py
+python src/ui_main.py
 ```
 
-This will create sample documents and test semantic search.
-
-### 6. Run the Demo
-
+**Command-line Demo:**
 ```bash
 python src/meeting_assistant.py
 ```
+
+## 🎨 User Interface
+
+The modern PyQt6 desktop application includes:
+
+### Main Features
+- **📝 Live Transcript** - Real-time meeting transcription display
+- **💡 Insights** - AI-generated insights based on knowledge base
+- **✅ Action Items** - Automatic action item extraction and tracking
+- **📋 Summary** - Concise meeting summaries
+- **📚 Knowledge Base** - Search and browse your documents
+
+### Interface Elements
+- **Sidebar Controls** - Start/stop meeting, adjust settings
+- **Tabbed Content** - Switch between transcript, insights, actions, and summary
+- **Real-time Updates** - Live word count, insights, and action item tracking
+- **System Tray** - Minimize to tray when not in use
+- **Settings Panel** - Configure API keys, models, and preferences
+
+### Screenshot Preview
+
+```
+┌─────────────────────────────────────────────────────────┐
+│ ContextLink AI - Meeting Intelligence Assistant         │
+├──────────────────┬──────────────────────────────────────┤
+│ ContextLink AI   │                                      │
+│ Meeting Intel.   │  📝 TRANSCRIPT │ 💡 INSIGHTS        │
+│                  │                                      │
+│ ▶ Start Meeting  │  [Live meeting transcript display]  │
+│ ⏹ End Meeting    │                                      │
+│ ⏸ Pause         │  Word count: 342                     │
+│                  │  Insights: 5                         │
+│ Status: Ready    │  Action Items: 3                     │
+│                  │                                      │
+└──────────────────┴──────────────────────────────────────┘
+```
+
+## 🏗️ Building Windows Executable
+
+Create a standalone `.exe` file that users can run without Python:
+
+### Step 1: Build the Executable
+
+```bash
+python build_exe.py
+```
+
+This creates:
+- `dist/ContextLink AI/` - Portable application
+- `dist/Run_ContextLink_AI.bat` - Launcher script
+- `ContextLink_AI.nsi` - Installer script
+
+### Step 2: Test the Executable
+
+```bash
+dist\ContextLink AI\ContextLink AI.exe
+```
+
+Or use the launcher:
+```bash
+dist\Run_ContextLink_AI.bat
+```
+
+### Step 3: Create Windows Installer (Optional)
+
+For a professional installer:
+
+1. Download NSIS: https://nsis.sourceforge.io/Download
+2. Run: `makensis ContextLink_AI.nsi`
+3. Share the generated `dist/ContextLink_AI_Installer.exe`
+
+### Distribution Options
+
+| Option | Size | Installation | Portability |
+|--------|------|--------------|-------------|
+| Portable ZIP | 800 MB | None (extract) | USB drive friendly |
+| Installer EXE | 300 MB | Full install | System integration |
+| Batch Launcher | 800 MB | None | Easy to update |
+
+**For detailed instructions, see [INSTALLATION.md](INSTALLATION.md)**
 
 This runs a simulated meeting and shows:
 - Real-time transcript simulation
@@ -246,27 +343,42 @@ llm = LLMIntegration(model="anthropic/claude-3-sonnet")
 - [x] Metadata tracking
 
 ### Phase 2: Real-Time Transcription 🔄
-- [ ] Audio capture from system input
-- [ ] Faster-whisper integration
-- [ ] Streaming transcription
+- [x] Faster-whisper foundation
+- [x] Multi-threaded audio capture
+- [ ] Live system audio routing
+- [ ] Streaming transcription callback
 
 ### Phase 3: LLM Integration ✅
 - [x] OpenRouter API connection
 - [x] Prompt engineering
 - [x] Action item extraction
+- [x] Meeting summarization
 
-### Phase 4: UI Layer (Coming Next)
-- [ ] PyQt6 overlay window
-- [ ] Real-time insight display
-- [ ] Action item panel
-- [ ] Meeting summary panel
+### Phase 4: UI Layer ✅
+- [x] PyQt6 desktop application
+- [x] Multi-tabbed interface
+- [x] Real-time transcript display
+- [x] Insights panel
+- [x] Action items tracking
+- [x] Settings dialog
+- [x] System tray integration
 
-### Phase 5: Production Features
+### Phase 5: Windows Distribution ✅
+- [x] PyInstaller executable build
+- [x] NSIS installer script
+- [x] Windows batch launcher
+- [x] Installation guide
+- [x] Portable version support
+
+### Phase 6: Production Features (Coming Next)
 - [ ] PDF document support
 - [ ] Multi-language support
 - [ ] Meeting recording and replay
-- [ ] Calendar integration
+- [ ] Calendar integration (Outlook/Google)
 - [ ] Slack/Teams integration
+- [ ] Real-time audio capture
+- [ ] Performance optimization
+- [ ] Dark mode UI theme
 
 ## 📖 Usage Examples
 
