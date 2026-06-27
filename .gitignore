@@ -50,3 +50,6 @@ build/
 *.exe
 *.msi
 *.nsi~
+ContextLink_AI_Windows.zip
+ContextLink_AI_Windows.tar.gz
+ContextLink_AI_Windows_Package/
