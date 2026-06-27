@@ -25,11 +25,16 @@ class RAGEngine:
         self.collection_name = collection_name
 
         # Initialize ChromaDB client (in-memory for now, can switch to persistent)
-        self.client = chromadb.Client(Settings(
-            chroma_db_impl="duckdb",
-            persist_directory=".chroma_db",
-            anonymized_telemetry=False
-        ))
+        try:
+            # Try new ChromaDB API (0.4+)
+            self.client = chromadb.EphemeralClient()
+        except AttributeError:
+            # Fallback to old API
+            self.client = chromadb.Client(Settings(
+                chroma_db_impl="duckdb",
+                persist_directory=".chroma_db",
+                anonymized_telemetry=False
+            ))
 
         self.collection = None
         self._initialize_collection()
@@ -39,7 +44,8 @@ class RAGEngine:
         try:
             self.collection = self.client.get_collection(self.collection_name)
             print(f"✓ Loaded existing collection: {self.collection_name}")
-        except ValueError:
+        except Exception:
+            # Collection doesn't exist, create it
             self.collection = self.client.create_collection(self.collection_name)
             print(f"✓ Created new collection: {self.collection_name}")
 
