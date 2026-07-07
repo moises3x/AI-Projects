@@ -50,3 +50,6 @@ build/
 *.exe
 *.msi
 *.nsi~
+
+# Streamlit secrets (GRC platform)
+grc-platform/.streamlit/secrets.toml

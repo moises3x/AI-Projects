@@ -1,0 +1,53 @@
+{
+  "iec_62443_3_3_sr5_1": {
+    "description": "Network Zone Segmentation via Access Control Lists",
+    "mappings": {
+      "lei_7_17_art_12": "Proteção de Infraestruturas Críticas",
+      "decreto_263_25_sec_4": "Controlo de Perímetro Industrial",
+      "iso_27001_2022_a8_20": "Network Security Controls"
+    }
+  },
+  "iec_62443_3_3_sr1_1": {
+    "description": "Human User Identification and Authentication",
+    "mappings": {
+      "lei_7_17_art_9": "Acesso Autorizado a Sistemas Informáticos",
+      "decreto_263_25_sec_3": "Gestão de Identidades em Infraestruturas Críticas",
+      "iso_27001_2022_a5_16": "Identity Management"
+    }
+  },
+  "iec_62443_3_3_sr3_2": {
+    "description": "Malicious Code Protection on Control System Components",
+    "mappings": {
+      "decreto_263_25_sec_5": "Proteção contra Software Malicioso",
+      "iso_27001_2022_a8_7": "Protection Against Malware"
+    }
+  },
+  "iec_62443_3_3_sr7_3": {
+    "description": "Control System Backup and Restoration",
+    "mappings": {
+      "decreto_263_25_sec_7": "Continuidade Operacional de Infraestruturas Críticas",
+      "iso_27001_2022_a8_13": "Information Backup"
+    }
+  },
+  "iec_62443_telnet_disabled": {
+    "description": "Insecure remote management services (Telnet) disabled on network devices",
+    "mappings": {
+      "decreto_263_25_sec_4": "Controlo de Perímetro Industrial",
+      "iso_27001_2022_a8_9": "Configuration Management"
+    }
+  },
+  "lei_22_11_art_33": {
+    "description": "Cross-border transfer of personal data requires APD authorization",
+    "mappings": {
+      "iso_27001_2022_a5_34": "Privacy and Protection of PII",
+      "decreto_263_25_sec_9": "Soberania de Dados Nacionais"
+    }
+  },
+  "cnc_263_25_incident_report": {
+    "description": "Mandatory incident notification to the Centro Nacional de Cibersegurança within regulatory deadlines",
+    "mappings": {
+      "lei_7_17_art_15": "Notificação de Incidentes Informáticos",
+      "iso_27001_2022_a5_26": "Response to Information Security Incidents"
+    }
+  }
+}
