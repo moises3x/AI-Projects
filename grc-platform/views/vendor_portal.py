@@ -1,10 +1,13 @@
 """Third-Party & Supply Chain (TPRM) portal with the Angolanização local
 content tracker (Domain 6)."""
 
+import os
+
 import pandas as pd
 import streamlit as st
 
-from database.connection import tenant_transaction
+from database.connection import system_transaction, tenant_transaction
+from services.invites import generate_token, portal_link_expiry
 from utils import audit
 
 
@@ -12,15 +15,59 @@ def render():
     tenant_id = st.session_state.tenant_id
     st.title("Portal de Fornecedores (TPRM)")
 
-    tab_list, tab_new, tab_local = st.tabs(
-        ["Avaliações", "Nova Avaliação", "Angolanização"]
+    tab_list, tab_new, tab_links, tab_local = st.tabs(
+        ["Avaliações", "Nova Avaliação", "Ligações de Portal", "Angolanização"]
     )
     with tab_list:
         _render_assessments(tenant_id)
     with tab_new:
         _render_creation_form(tenant_id)
+    with tab_links:
+        _render_portal_links(tenant_id)
     with tab_local:
         _render_angolanizacao(tenant_id)
+
+
+def _render_portal_links(tenant_id):
+    """Third-party surface: vendors answer their assigned survey through a
+    single-use, time-boxed link on portal.makelaelite.com — they never get
+    an application account nor sight of the operator's infrastructure."""
+    st.caption(
+        "Cada ligação é de uso único, expira em 7 dias e dá acesso apenas ao "
+        "inquérito atribuído — nunca à aplicação."
+    )
+    with tenant_transaction(tenant_id) as cur:
+        cur.execute(
+            """
+            SELECT assessment_id, vendor_name, assessment_status
+            FROM vendor_assessments WHERE tenant_id = %s ORDER BY vendor_name
+            """,
+            (tenant_id,),
+        )
+        assessments = cur.fetchall()
+    if not assessments:
+        st.info("Crie uma avaliação antes de emitir ligações.")
+        return
+
+    assessment = st.selectbox(
+        "Avaliação", assessments,
+        format_func=lambda a: f"{a['vendor_name']} [{a['assessment_status']}]",
+    )
+    if st.button("Emitir Ligação Temporária", use_container_width=True):
+        token, token_hash = generate_token()
+        with system_transaction() as cur:
+            cur.execute(
+                """
+                INSERT INTO vendor_portal_links (tenant_id, assessment_id, token_hash, expires_at)
+                VALUES (%s, %s, %s, %s)
+                """,
+                (tenant_id, assessment["assessment_id"], token_hash, portal_link_expiry()),
+            )
+        audit.log_action(tenant_id, st.session_state.user_id,
+                         f"PORTAL_LINK_ISSUED vendor={assessment['vendor_name']}")
+        base_url = os.environ.get("PORTAL_BASE_URL", "https://portal.makelaelite.com")
+        st.success("Transmita esta ligação ao fornecedor (apresentada apenas uma vez):")
+        st.code(f"{base_url}/?token={token}")
 
 
 def _render_assessments(tenant_id):

@@ -26,6 +26,7 @@ CONNECT_TIMEOUT_SECONDS = 15
 KEEPALIVE_INTERVAL_SECONDS = 30
 
 _pool = None
+_auth_pool = None
 _pool_lock = threading.Lock()
 
 
@@ -94,13 +95,42 @@ def tenant_transaction(tenant_id):
         pool.putconn(conn)
 
 
+def _get_auth_pool() -> ThreadedConnectionPool:
+    """Small dedicated pool for pre-authentication lookups (login by email,
+    invite/portal token resolution) and provisioning. Connects as the
+    `grc_auth` role (BYPASSRLS) when DATABASE_AUTH_USER is configured —
+    required in production, where the main `grc_app` role is RLS-bound and
+    cannot see a user row before the tenant is known. Falls back to the main
+    credentials in development."""
+    global _auth_pool
+    if _auth_pool is None:
+        with _pool_lock:
+            if _auth_pool is None:
+                settings = _connection_settings()
+                auth_user = os.environ.get("DATABASE_AUTH_USER")
+                if auth_user:
+                    settings["user"] = auth_user
+                    settings["password"] = os.environ.get("DATABASE_AUTH_PASSWORD", "")
+                _auth_pool = ThreadedConnectionPool(
+                    1,
+                    10,
+                    connect_timeout=CONNECT_TIMEOUT_SECONDS,
+                    keepalives=1,
+                    keepalives_idle=KEEPALIVE_INTERVAL_SECONDS,
+                    keepalives_interval=KEEPALIVE_INTERVAL_SECONDS,
+                    keepalives_count=3,
+                    **settings,
+                )
+    return _auth_pool
+
+
 @contextmanager
 def system_transaction():
     """Transaction without a tenant scope — for login (email lookup precedes
-    tenant knowledge) and platform provisioning. Requires a role with
-    BYPASSRLS or policies that permit the specific statement; use sparingly.
+    tenant knowledge), invite/token resolution, and platform provisioning.
+    Uses the dedicated grc_auth/grc_ctrl pool; use sparingly.
     """
-    pool = get_pool()
+    pool = _get_auth_pool()
     conn = pool.getconn()
     try:
         with conn:

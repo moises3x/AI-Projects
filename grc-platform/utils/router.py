@@ -12,6 +12,11 @@ RESTRICTED_AUDITOR_PAGES = ["ASSET_EDIT", "RISK_DELETE", "BILLING"]
 
 # Pages each role may navigate to from the sidebar.
 ROLE_NAVIGATION = {
+    "Org_Admin": [
+        "DASHBOARD", "USER_MANAGEMENT", "ASSET_CATALOG", "RISK_REGISTER",
+        "MOC_WORKFLOW", "COMPLIANCE_ENGINE", "AI_ASSISTANT", "VENDOR_PORTAL",
+        "INCIDENT_CENTER", "TELEMETRY_HUB", "BILLING",
+    ],
     "CISO": [
         "DASHBOARD", "ASSET_CATALOG", "RISK_REGISTER", "MOC_WORKFLOW",
         "COMPLIANCE_ENGINE", "AI_ASSISTANT", "VENDOR_PORTAL",
@@ -36,6 +41,7 @@ ROLE_NAVIGATION = {
 
 PAGE_LABELS_PT = {
     "DASHBOARD": "Painel Executivo",
+    "USER_MANAGEMENT": "Gestão de Utilizadores",
     "ASSET_CATALOG": "Catálogo de Ativos IT/OT",
     "RISK_REGISTER": "Registo de Riscos",
     "MOC_WORKFLOW": "Gestão de Mudanças (MOC)",
@@ -102,6 +108,8 @@ def render_sidebar():
     with st.sidebar:
         st.markdown("### GRC Angola — Infraestruturas Críticas")
         st.caption(f"Perfil: **{st.session_state.user_role}**")
+        if st.session_state.get("emergency_session"):
+            st.error("Sessão de EMERGÊNCIA — utilização alertada e registada.")
         for page in ROLE_NAVIGATION.get(st.session_state.user_role, []):
             if st.button(PAGE_LABELS_PT[page], key=f"nav_{page}", use_container_width=True):
                 navigate_to(page)
@@ -135,11 +143,13 @@ def render_current_page():
         moc_workflow,
         risk_register,
         telemetry_hub,
+        user_management,
         vendor_portal,
     )
 
     dispatch = {
         "DASHBOARD": dashboard.render,
+        "USER_MANAGEMENT": user_management.render,
         "ASSET_CATALOG": asset_management.render,
         "RISK_REGISTER": risk_register.render,
         "MOC_WORKFLOW": moc_workflow.render,

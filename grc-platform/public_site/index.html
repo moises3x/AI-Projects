@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makela Elite — GRC para Infraestruturas Críticas de Angola</title>
+<style>
+  /* Mesma linguagem visual do produto: sóbria, densa em informação, sem ruído. */
+  :root {
+    --navy: #1a3a5c; --navy-dark: #122a44; --accent: #2e6da4;
+    --bg: #f6f8fa; --ink: #24292f; --muted: #57606a; --ok: #1a7f37; --line: #d0d7de;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  header { background: var(--navy); color: #fff; padding: 0.9rem 6vw; display: flex; justify-content: space-between; align-items: baseline; }
+  header .brand { font-weight: 700; letter-spacing: 0.02em; }
+  header nav a { color: #cfe0f1; text-decoration: none; margin-left: 1.4rem; font-size: 0.92rem; }
+  section { padding: 3.2rem 6vw; max-width: 1080px; margin: 0 auto; }
+  .hero h1 { font-size: 1.9rem; color: var(--navy); max-width: 42rem; }
+  .hero p { max-width: 44rem; margin-top: 0.9rem; color: var(--muted); }
+  .hero .note { margin-top: 1.2rem; border-left: 4px solid var(--navy); background: #fff; padding: 0.8rem 1rem; font-size: 0.95rem; }
+  h2 { color: var(--navy); font-size: 1.25rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; }
+  .sectors { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .sectors span { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0.35rem 0.9rem; font-size: 0.9rem; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem 1.2rem; }
+  .card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 0.4rem; }
+  .card p { font-size: 0.92rem; color: var(--muted); }
+  ol.acquire { counter-reset: step; list-style: none; max-width: 46rem; }
+  ol.acquire li { margin-bottom: 1rem; padding-left: 2.6rem; position: relative; }
+  ol.acquire li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0.1rem;
+    width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600; }
+  ol.acquire b { color: var(--navy); }
+  .ledger { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1.2rem; font-size: 0.9rem; }
+  .ledger table { width: 100%; border-collapse: collapse; }
+  .ledger th { text-align: left; color: #fff; background: var(--navy); padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+  .ledger td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); font-family: ui-monospace, monospace; font-size: 0.8rem; word-break: break-all; }
+  .ledger button { margin-top: 0.9rem; background: var(--navy); color: #fff; border: 0; border-radius: 3px; padding: 0.55rem 1.2rem; cursor: pointer; font-size: 0.92rem; }
+  .ledger button:hover { background: var(--navy-dark); }
+  #verify-result { margin-top: 0.8rem; font-weight: 600; }
+  #verify-result.ok { color: var(--ok); }
+  #verify-result.bad { color: #b42318; }
+  .tamper { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+  footer { background: var(--navy-dark); color: #cfe0f1; padding: 2rem 6vw; font-size: 0.9rem; }
+  footer a { color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">MAKELA ELITE</span>
+  <nav>
+    <a href="#plataforma">Plataforma</a>
+    <a href="#verificacao">Verificação</a>
+    <a href="#aquisicao">Como se adquire</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Governança, risco e conformidade para infraestruturas críticas angolanas.</h1>
+  <p>
+    Plataforma multi-inquilino para operadores de petróleo e gás, energia e
+    telecomunicações: catálogo de ativos IT/OT com modelo Purdue, registo de
+    riscos com quantificação financeira em Kwanza, e conformidade contínua com
+    o Decreto 263/25, a Lei 7/17 e a Lei 22/11 — com exportação em português
+    para inspeção do CNC.
+  </p>
+  <div class="note">
+    Esta plataforma não abre contas a quem preenche um formulário. O acesso
+    nasce de um contrato assinado e de aprovisionamento controlado — como deve
+    ser numa plataforma que guarda a postura de segurança de infraestrutura
+    crítica nacional.
+  </div>
+</section>
+
+<section id="plataforma">
+  <h2>Concebida para os sectores que não podem parar</h2>
+  <div class="sectors">
+    <span>Petróleo e Gás Upstream</span><span>Midstream e Terminais</span>
+    <span>Energia</span><span>Água</span><span>Telecomunicações</span>
+    <span>Banca</span><span>Transportes</span>
+  </div>
+  <div class="grid" style="margin-top:1.4rem">
+    <div class="card">
+      <h3>Ativos IT/OT com modelo Purdue</h3>
+      <p>Hierarquia supervisora obrigatória, perfil de ameaça por protocolo
+      (Modbus, DNP3, OPC-UA) e verificação geoespacial de auditorias no local.</p>
+    </div>
+    <div class="card">
+      <h3>Risco quantificado em Kwanza</h3>
+      <p>Impacto operacional, de segurança e ambiental; índice de perda por
+      paragem com preço Brent e taxa de referência do BNA.</p>
+    </div>
+    <div class="card">
+      <h3>Conformidade angolana nativa</h3>
+      <p>Decreto 263/25, Lei 7/17 e Lei 22/11 mapeados contra IEC 62443 e
+      ISO 27001, com livro de auditoria em português profissional.</p>
+    </div>
+    <div class="card">
+      <h3>Soberania de dados</h3>
+      <p>Perfil SaaS ou instância soberana, região de dados contratada, e
+      proxy de saída que remove identificadores operacionais antes de
+      qualquer chamada a serviços externos de IA.</p>
+    </div>
+  </div>
+</section>
+
+<section id="verificacao">
+  <h2>Registo de auditoria imutável — verifique aqui</h2>
+  <p style="max-width:44rem; color:var(--muted); margin-bottom:1rem;">
+    Em vez de testemunhos, uma demonstração real da característica: cada ação
+    na plataforma é encadeada por SHA-256 ao registo anterior. Altere um
+    carácter de qualquer entrada abaixo e verifique — a cadeia quebra e a
+    adulteração torna-se evidente.
+  </p>
+  <div class="ledger">
+    <table id="chain-table">
+      <thead><tr><th>#</th><th>Ação registada</th><th>Hash encadeado (SHA-256)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="tamper">As células da coluna «Ação registada» são editáveis — experimente adulterar uma.</p>
+    <button id="verify-btn">Verificar cadeia de auditoria</button>
+    <div id="verify-result"></div>
+  </div>
+</section>
+
+<section id="aquisicao">
+  <h2>Como se adquire</h2>
+  <p style="max-width:44rem; color:var(--muted); margin-bottom:1.2rem;">
+    Não existe registo automático — deliberadamente. Uma conta nesta
+    plataforma nasce de um contrato, e o processo de venda é a primeira prova
+    de seriedade que lhe damos.
+  </p>
+  <ol class="acquire">
+    <li><b>Demonstração.</b> Contacte-nos; qualificamos o âmbito — instalações,
+      módulos, perfil de implantação (SaaS ou soberano) — e apresentamos a
+      plataforma com dados do seu sector.</li>
+    <li><b>Contrato.</b> Proposta e contrato assinado. Nada é aprovisionado
+      antes desta etapa.</li>
+    <li><b>Aprovisionamento.</b> Emitimos a licença assinada
+      criptograficamente e provisionamos a instância na região de dados
+      contratada.</li>
+    <li><b>Primeiro administrador.</b> Um único convite, de uso único, válido
+      72 horas, com autenticação multifator obrigatória na primeira sessão. A
+      partir daqui é a sua equipa — nunca a nossa — que gere os acessos.</li>
+    <li><b>Arranque assistido.</b> Entidade legal, instalações, referenciais
+      aplicáveis, importação de ativos e primeira avaliação de lacunas: painel
+      com significado em 30 minutos.</li>
+  </ol>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>Pedidos de demonstração: <a href="mailto:comercial@makelaelite.com">comercial@makelaelite.com</a></p>
+  <p style="color:var(--muted); font-size:0.92rem; margin-top:0.4rem;">
+    Respondemos a entidades operadoras e reguladores. O acesso de fornecedores
+    faz-se exclusivamente por convite do operador, através do portal de terceiros.
+  </p>
+</section>
+
+<footer>
+  <p>Makela Elite — Luanda, Angola. Plataforma de GRC para infraestruturas críticas.</p>
+  <p style="margin-top:0.4rem;">© 2026 Makela Elite. Sem registo automático de contas; acesso apenas por contrato.</p>
+</footer>
+
+<script>
+  // Painel de verificação da cadeia de auditoria: SHA-256 real via WebCrypto.
+  const entries = [
+    "LOGIN_SUCCESS utilizador=ciso@operadora.ao",
+    "ASSET_CREATED tag=17-PLC-002 nivel_purdue=1",
+    "RISK_CREATED risco=Firmware desatualizado estado=Identified",
+    "FOUR_EYES_APPROVAL risco aprovado pelo CISO",
+  ];
+  const GENESIS = "0".repeat(64);
+
+  async function sha256Hex(text) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function buildChain() {
+    const tbody = document.querySelector("#chain-table tbody");
+    tbody.innerHTML = "";
+    let previous = GENESIS;
+    for (let i = 0; i < entries.length; i++) {
+      previous = await sha256Hex(previous + "|" + entries[i]);
+      const row = document.createElement("tr");
+      row.innerHTML = `<td>${i + 1}</td><td contenteditable="true">${entries[i]}</td><td class="hash">${previous}</td>`;
+      tbody.appendChild(row);
+    }
+  }
+
+  async function verifyChain() {
+    const rows = [...document.querySelectorAll("#chain-table tbody tr")];
+    const result = document.getElementById("verify-result");
+    let previous = GENESIS;
+    for (const row of rows) {
+      const action = row.children[1].textContent;
+      const stored = row.children[2].textContent.trim();
+      previous = await sha256Hex(previous + "|" + action);
+      if (previous !== stored) {
+        result.textContent = "✗ Cadeia quebrada na entrada " + row.children[0].textContent +
+          " — adulteração detetada.";
+        result.className = "bad";
+        return;
+      }
+    }
+    result.textContent = "✓ Cadeia íntegra: nenhuma entrada foi adulterada.";
+    result.className = "ok";
+  }
+
+  buildChain();
+  document.getElementById("verify-btn").addEventListener("click", verifyChain);
+</script>
+</body>
+</html>

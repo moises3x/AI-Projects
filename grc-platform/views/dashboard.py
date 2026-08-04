@@ -12,6 +12,15 @@ def render():
     tenant_id = st.session_state.tenant_id
     st.title("Painel Executivo")
 
+    # Admin-departure safeguard: persistent warning while fewer than two
+    # active administrators exist.
+    from services.invites import admin_shortage_warning
+    from views.user_management import count_active_admins
+
+    shortage = admin_shortage_warning(count_active_admins(tenant_id))
+    if shortage:
+        st.warning(shortage)
+
     with tenant_transaction(tenant_id) as cur:
         cur.execute(
             """
