@@ -29,6 +29,7 @@ from services.invites import (
 )
 from services.license_signing import sign_license
 from utils import audit, auth
+from utils.tabelas import mostrar_tabela
 
 st.set_page_config(page_title="Plano de Controlo — GRC Angola", page_icon="🗝️",
                    layout="wide")
@@ -274,7 +275,7 @@ def render_organizations():
     if not tenants:
         st.info("Nenhuma organização provisionada.")
         return
-    st.dataframe(pd.DataFrame(tenants), use_container_width=True, hide_index=True)
+    mostrar_tabela(tenants)
     expiring = [t for t in tenants if t["license_valid_until"]
                 and t["license_valid_until"] <= date.today() + timedelta(days=60)]
     for tenant in expiring:
@@ -322,8 +323,7 @@ def render_support_console(staff):
         )
         my_requests = cur.fetchall()
     if my_requests:
-        st.dataframe(pd.DataFrame(my_requests).drop(columns=["request_id"]),
-                     use_container_width=True, hide_index=True)
+        mostrar_tabela(my_requests, esconder=["request_id"])
 
     active = [r for r in my_requests if r["status"] == "Approved"
               and r["expires_at"] and r["expires_at"] > datetime.now(timezone.utc)]
@@ -343,7 +343,7 @@ def render_support_console(staff):
         # The client sees this in their own ledger and support panel.
         audit.log_action(tenant["tenant_id"], staff["staff_id"],
                          f"SUPPORT_QUERY_EXECUTED scope={grant['scope']} por={staff['email']}")
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        mostrar_tabela(rows)
 
 
 def render_notifications():

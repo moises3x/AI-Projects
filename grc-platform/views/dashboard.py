@@ -6,6 +6,7 @@ import streamlit as st
 
 from database.connection import tenant_transaction
 from utils.scoring import calculate_cspi_score, detect_compliance_drift
+from utils.tabelas import para_dataframe
 
 
 def render():
@@ -69,9 +70,10 @@ def render():
     drift = detect_compliance_drift(cspi, trailing)
 
     col1, col2, col3, col4 = st.columns(4)
+    # Uma queda de postura é má notícia: tem de aparecer a vermelho.
     col1.metric("Índice de Postura (CSPI)", f"{cspi:.2f}",
                 delta=f"-{drift['drop_percent']}% vs. média 30d" if drift["drift_detected"] else None,
-                delta_color="inverse")
+                delta_color="normal")
     col2.metric("Ativos Registados", asset_count)
     col3.metric("Riscos Críticos Abertos", risk_stats["critical_open"])
     col4.metric("Alertas por Processar", unprocessed_alerts)
@@ -87,5 +89,7 @@ def render():
 
     if snapshots:
         st.subheader("Evolução do CSPI (30 dias)")
-        frame = pd.DataFrame(reversed(snapshots)).set_index("snapshot_date")
-        st.line_chart(frame["cspi_score"])
+        frame = para_dataframe(list(reversed(snapshots)))
+        frame["snapshot_date"] = pd.to_datetime(frame["snapshot_date"])
+        st.line_chart(frame.set_index("snapshot_date")["cspi_score"],
+                      x_label="Data", y_label="CSPI")

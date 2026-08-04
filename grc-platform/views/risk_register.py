@@ -14,6 +14,7 @@ from services.risk_engine import (
     requires_four_eyes_approval,
 )
 from utils import audit
+from utils.tabelas import mostrar_tabela
 
 IMPACT_HELP = {
     "operational": "1 = sem impacto na extração · 5 = paragem total da instalação/bloco",
@@ -58,8 +59,7 @@ def _render_register(tenant_id):
         st.info("Nenhum risco registado.")
         return
 
-    frame = pd.DataFrame(risks).drop(columns=["risk_id"])
-    st.dataframe(frame, use_container_width=True, hide_index=True)
+    mostrar_tabela(risks, esconder=["risk_id", "purdue_level"])
 
     # Four-eyes queue: SCADA (Purdue 0-2) mitigations awaiting CISO countersign.
     pending = [r for r in risks if r["status"] == "Under_MOC_Review"]

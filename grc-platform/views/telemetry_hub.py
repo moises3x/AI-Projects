@@ -5,6 +5,7 @@ import streamlit as st
 
 from database.connection import tenant_transaction
 from utils import audit
+from utils.tabelas import mostrar_tabela
 
 
 def render():
@@ -31,8 +32,7 @@ def render():
         st.info("Nenhum alerta de telemetria recebido.")
         return
 
-    st.dataframe(pd.DataFrame(alerts).drop(columns=["alert_id"]),
-                 use_container_width=True, hide_index=True)
+    mostrar_tabela(alerts, esconder=["alert_id"])
 
     unprocessed = [a for a in alerts if not a["is_processed"]]
     if not unprocessed:

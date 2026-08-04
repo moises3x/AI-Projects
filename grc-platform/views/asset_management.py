@@ -12,6 +12,7 @@ from database.connection import tenant_transaction
 from services.licensing import check_asset_allowance
 from services.protocol_profiler import SUPPORTED_PROTOCOLS, profile_protocol
 from utils import audit
+from utils.tabelas import mostrar_tabela
 from utils.geo import verify_onsite_audit
 
 PURDUE_LEVELS = {
@@ -67,7 +68,7 @@ def _render_inventory(tenant_id):
         st.info("Nenhum ativo registado para este inquilino.")
         return
 
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    mostrar_tabela(rows)
     flagged = [r for r in rows if r["protocol_threat_notes"]]
     if flagged:
         st.subheader("Alertas do Perfil de Protocolo")

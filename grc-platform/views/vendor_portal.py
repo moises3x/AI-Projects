@@ -9,6 +9,7 @@ import streamlit as st
 from database.connection import system_transaction, tenant_transaction
 from services.invites import generate_token, portal_link_expiry
 from utils import audit
+from utils.tabelas import mostrar_tabela
 
 
 def render():
@@ -84,7 +85,7 @@ def _render_assessments(tenant_id):
     if not rows:
         st.info("Nenhuma avaliação de fornecedor registada.")
         return
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    mostrar_tabela(rows)
     remote = [r for r in rows if r["remote_access_granted"]]
     if remote:
         st.warning(

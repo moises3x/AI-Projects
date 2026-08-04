@@ -5,6 +5,7 @@ import streamlit as st
 
 from database.connection import tenant_transaction
 from utils import audit
+from utils.tabelas import mostrar_tabela
 
 STATUS_FLOW = {
     "Draft": "Pending_OT_Signoff",
@@ -47,8 +48,7 @@ def _render_board(tenant_id):
         st.info("Nenhum ticket MOC registado.")
         return
 
-    st.dataframe(pd.DataFrame(tickets).drop(columns=["moc_id"]),
-                 use_container_width=True, hide_index=True)
+    mostrar_tabela(tickets, esconder=["moc_id"])
 
     open_tickets = [t for t in tickets if t["status"] in STATUS_FLOW]
     if not open_tickets:

@@ -20,6 +20,7 @@ from services.invites import (
     invite_expiry,
 )
 from utils import audit, auth
+from utils.tabelas import mostrar_tabela
 
 INVITABLE_ROLES = ["Org_Admin", "CISO", "Asset_Manager", "OT_Engineer",
                    "Compliance_Officer", "CNC_Auditor"]
@@ -83,8 +84,7 @@ def _render_team(tenant_id):
     active = sum(1 for u in team if u["is_active"])
     st.progress(min(active / max(allowance, 1), 1.0),
                 text=f"Utilizadores ativos: {active} / {allowance} (licença)")
-    st.dataframe(pd.DataFrame(team).drop(columns=["user_id", "is_emergency_account"]),
-                 use_container_width=True, hide_index=True)
+    mostrar_tabela(team, esconder=["user_id", "is_emergency_account"])
 
     deactivatable = [u for u in team if u["is_active"] and u["user_id"] != st.session_state.user_id]
     if not deactivatable:
@@ -142,7 +142,7 @@ def _render_invites(tenant_id):
         invites = cur.fetchall()
     if invites:
         st.subheader("Convites emitidos")
-        st.dataframe(pd.DataFrame(invites), use_container_width=True, hide_index=True)
+        mostrar_tabela(invites)
 
 
 def _render_support_access(tenant_id):
@@ -165,8 +165,7 @@ def _render_support_access(tenant_id):
     if not requests:
         st.info("Sem pedidos de acesso de suporte.")
     else:
-        st.dataframe(pd.DataFrame(requests).drop(columns=["request_id"]),
-                     use_container_width=True, hide_index=True)
+        mostrar_tabela(requests, esconder=["request_id"])
 
     pending = [r for r in requests if r["status"] == "Pending"]
     if pending:
@@ -210,7 +209,7 @@ def _render_support_access(tenant_id):
         support_log = cur.fetchall()
     if support_log:
         st.subheader("Ações de suporte registadas")
-        st.dataframe(pd.DataFrame(support_log), use_container_width=True, hide_index=True)
+        mostrar_tabela(support_log)
 
 
 def _decide_support_request(tenant_id, request, decision, duration_hours):
@@ -285,4 +284,4 @@ def _render_emergency_accounts(tenant_id):
 
     if usage_log:
         st.subheader("Utilizações recentes")
-        st.dataframe(pd.DataFrame(usage_log), use_container_width=True, hide_index=True)
+        mostrar_tabela(usage_log)
