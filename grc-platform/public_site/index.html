@@ -1,218 +1,884 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-AO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Makela Elite — GRC para Infraestruturas Críticas de Angola</title>
+<title>Makela Elite — Governação, Risco e Conformidade para a indústria e o sector petrolífero</title>
+<meta name="description" content="Plataforma GRC construída para operadores industriais e de petróleo e gás em Angola e em África. IEC 62443, ISO 27001, zonas e condutas, avaliações offline. Em português.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Mesma linguagem visual do produto: sóbria, densa em informação, sem ruído. */
-  :root {
-    --navy: #1a3a5c; --navy-dark: #122a44; --accent: #2e6da4;
-    --bg: #f6f8fa; --ink: #24292f; --muted: #57606a; --ok: #1a7f37; --line: #d0d7de;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
-  header { background: var(--navy); color: #fff; padding: 0.9rem 6vw; display: flex; justify-content: space-between; align-items: baseline; }
-  header .brand { font-weight: 700; letter-spacing: 0.02em; }
-  header nav a { color: #cfe0f1; text-decoration: none; margin-left: 1.4rem; font-size: 0.92rem; }
-  section { padding: 3.2rem 6vw; max-width: 1080px; margin: 0 auto; }
-  .hero h1 { font-size: 1.9rem; color: var(--navy); max-width: 42rem; }
-  .hero p { max-width: 44rem; margin-top: 0.9rem; color: var(--muted); }
-  .hero .note { margin-top: 1.2rem; border-left: 4px solid var(--navy); background: #fff; padding: 0.8rem 1rem; font-size: 0.95rem; }
-  h2 { color: var(--navy); font-size: 1.25rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; }
-  .sectors { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .sectors span { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0.35rem 0.9rem; font-size: 0.9rem; color: var(--muted); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem 1.2rem; }
-  .card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 0.4rem; }
-  .card p { font-size: 0.92rem; color: var(--muted); }
-  ol.acquire { counter-reset: step; list-style: none; max-width: 46rem; }
-  ol.acquire li { margin-bottom: 1rem; padding-left: 2.6rem; position: relative; }
-  ol.acquire li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0.1rem;
-    width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--navy); color: #fff;
-    display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600; }
-  ol.acquire b { color: var(--navy); }
-  .ledger { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1.2rem; font-size: 0.9rem; }
-  .ledger table { width: 100%; border-collapse: collapse; }
-  .ledger th { text-align: left; color: #fff; background: var(--navy); padding: 0.45rem 0.6rem; font-size: 0.85rem; }
-  .ledger td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); font-family: ui-monospace, monospace; font-size: 0.8rem; word-break: break-all; }
-  .ledger button { margin-top: 0.9rem; background: var(--navy); color: #fff; border: 0; border-radius: 3px; padding: 0.55rem 1.2rem; cursor: pointer; font-size: 0.92rem; }
-  .ledger button:hover { background: var(--navy-dark); }
-  #verify-result { margin-top: 0.8rem; font-weight: 600; }
-  #verify-result.ok { color: var(--ok); }
-  #verify-result.bad { color: #b42318; }
-  .tamper { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
-  footer { background: var(--navy-dark); color: #cfe0f1; padding: 2rem 6vw; font-size: 0.9rem; }
-  footer a { color: #fff; }
+/* Mesma gramática visual do produto: base grafite dessaturada, cor só onde
+   significa alguma coisa. A página pública não pode prometer um produto
+   colorido e entregar um painel sóbrio. */
+:root{
+  --sup-0:#0E1418; --sup-1:#141C21; --sup-2:#1B252B; --sup-3:#243139;
+  --linha:#2B3941; --linha-forte:#3A4B55;
+  --txt:#DCE5E9; --txt-2:#93A6B0; --txt-3:#6A7C86;
+  --normal:#4A8F72; --atencao:#C98A2B; --critico:#C4453F; --info:#4E93A8;
+  --sig:"IBM Plex Sans Condensed",system-ui,sans-serif;
+  --corpo:"IBM Plex Sans",system-ui,sans-serif;
+  --dado:"IBM Plex Mono",ui-monospace,monospace;
+  --r:3px; --max:1140px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--sup-0);color:var(--txt);font:400 16px/1.6 var(--corpo);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--info);outline-offset:3px}
+.env{max-width:var(--max);margin:0 auto;padding:0 24px}
+.chapa{font:600 10px/1 var(--sig);letter-spacing:.16em;text-transform:uppercase;color:var(--txt-3)}
+a{color:inherit}
+
+/* ---------- revelação por scroll ---------- */
+.rvl{opacity:0;transform:translateY(18px);
+  transition:opacity .65s cubic-bezier(.22,.7,.35,1),transform .65s cubic-bezier(.22,.7,.35,1);
+  transition-delay:var(--d,0s)}
+.rvl.vis{opacity:1;transform:none}
+
+/* ---------- topo ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(14,20,24,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);transition:box-shadow .3s}
+header.desl{box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.topo{display:flex;align-items:center;gap:28px;height:62px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.selo{width:26px;height:26px;border:1.5px solid var(--info);display:grid;place-items:center;
+  font:600 12px/1 var(--sig);color:var(--info);transition:background .2s,color .2s}
+.marca:hover .selo{background:var(--info);color:#08181E}
+.marca b{font:600 16px/1 var(--sig);letter-spacing:.04em}
+nav.links{display:flex;gap:22px;margin-left:auto}
+nav.links a{font-size:14px;color:var(--txt-2);text-decoration:none;position:relative;padding:4px 0}
+nav.links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;
+  background:var(--info);transition:width .25s}
+nav.links a:hover{color:var(--txt)}
+nav.links a.actual{color:var(--txt)}
+nav.links a.actual::after,nav.links a:hover::after{width:100%}
+.btn{display:inline-block;padding:9px 17px;border-radius:var(--r);font:500 14px var(--corpo);
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--info);color:#08181E;font-weight:600}
+.btn-p:hover{background:#5EA6BB}
+.btn-s{border-color:var(--linha-forte);color:var(--txt)}
+.btn-s:hover{background:var(--sup-2);border-color:var(--txt-3)}
+.btn-g{padding:13px 24px;font-size:15px}
+.btn .seta{display:inline-block;transition:transform .2s;margin-left:6px}
+.btn:hover .seta{transform:translateX(4px)}
+
+/* ---------- herói ---------- */
+.heroi{padding:88px 0 72px;border-bottom:1px solid var(--linha);position:relative;overflow:hidden}
+/* Trama técnica ao fundo — papel milimétrico de desenho de engenharia */
+.heroi::before{content:"";position:absolute;inset:0;opacity:.3;pointer-events:none;
+  background-image:linear-gradient(var(--linha) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--linha) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 70% 60% at 70% 20%,#000,transparent)}
+/* linha de varrimento lenta sobre a trama */
+.varrimento{position:absolute;left:0;right:0;top:-2px;height:2px;pointer-events:none;opacity:.14;
+  background:linear-gradient(90deg,transparent,var(--info) 35%,var(--info) 65%,transparent);
+  animation:varre 14s linear infinite}
+@keyframes varre{from{transform:translateY(0)}to{transform:translateY(520px)}}
+/* brilho que segue o cursor */
+.brilho{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(78,147,168,.10),transparent 62%);
+  transform:translate(-50%,-50%);left:70%;top:30%;transition:opacity .4s;opacity:0}
+.heroi:hover .brilho{opacity:1}
+/* traçados de conduta — linhas dinâmicas desenhadas e com fluxo */
+.tracos{position:absolute;right:-20px;top:0;height:100%;width:56%;pointer-events:none;opacity:.85;
+  mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.tracos path{fill:none;stroke:var(--linha-forte);stroke-width:1.5}
+.tracos path.desenha{stroke-dasharray:1200;stroke-dashoffset:1200;animation:desenha 2.4s ease forwards}
+.tracos path.desenha.d2{animation-delay:.4s}
+.tracos path.desenha.d3{animation-delay:.8s}
+@keyframes desenha{to{stroke-dashoffset:0}}
+.tracos path.fluxo{stroke:var(--info);stroke-width:1.5;stroke-dasharray:5 90;opacity:0;
+  animation:flui 5.5s linear infinite,surge .6s ease 2.2s forwards}
+.tracos path.fluxo.f2{animation-delay:1.8s,2.6s}
+.tracos path.fluxo.f3{animation-delay:3.2s,3s}
+@keyframes flui{from{stroke-dashoffset:0}to{stroke-dashoffset:-380}}
+@keyframes surge{to{opacity:.9}}
+.tracos rect{fill:var(--sup-2);stroke:var(--linha-forte);stroke-width:1.5}
+.tracos circle.no{fill:var(--info);animation:pulsa 2.6s ease-in-out infinite}
+.tracos circle.no.p2{animation-delay:.9s}
+.tracos circle.no.p3{animation-delay:1.7s}
+@keyframes pulsa{0%,100%{opacity:.25}50%{opacity:1}}
+.heroi .env{position:relative}
+.heroi .chapa{display:block;margin-bottom:20px}
+h1{font:600 clamp(34px,5.2vw,58px)/1.08 var(--sig);letter-spacing:-.01em;max-width:17ch}
+h1 em{font-style:normal;color:var(--info);position:relative;display:inline-block}
+h1 em::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:0;background:var(--info);
+  animation:sublinha .7s ease 1.4s forwards}
+@keyframes sublinha{to{width:100%}}
+.sub{font-size:18px;color:var(--txt-2);max-width:58ch;margin-top:22px}
+.accoes{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.nota-heroi{margin-top:26px;font:400 13px var(--corpo);color:var(--txt-3)}
+/* entrada faseada do herói */
+.ent{opacity:0;transform:translateY(16px);animation:entra .7s cubic-bezier(.22,.7,.35,1) forwards}
+.ent.e2{animation-delay:.12s}.ent.e3{animation-delay:.24s}.ent.e4{animation-delay:.38s}.ent.e5{animation-delay:.52s}
+@keyframes entra{to{opacity:1;transform:none}}
+
+/* ---------- faixa de sectores ---------- */
+.sectores{padding:26px 0;border-bottom:1px solid var(--linha);background:var(--sup-1)}
+.sectores .env{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sectores .chapa{flex:0 0 auto;margin-right:8px}
+.sectores span.s{font:500 13px var(--corpo);color:var(--txt-2);padding:5px 12px;
+  border:1px solid var(--linha);border-radius:var(--r);transition:border-color .2s,color .2s}
+.sectores span.s:hover{border-color:var(--info);color:var(--txt)}
+
+/* ---------- secções ---------- */
+section{padding:76px 0;border-bottom:1px solid var(--linha)}
+h2{font:600 clamp(25px,3.4vw,34px)/1.15 var(--sig);letter-spacing:0}
+.cab-sec h2::after{content:"";display:block;width:0;height:2px;background:var(--info);
+  margin-top:14px;transition:width .8s cubic-bezier(.22,.7,.35,1) .2s}
+.cab-sec.vis h2::after{width:64px}
+.intro{color:var(--txt-2);max-width:62ch;margin-top:14px;font-size:16.5px}
+.cab-sec{margin-bottom:44px}
+.cab-sec .chapa{display:block;margin-bottom:12px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);
+  border:1px solid var(--linha)}
+.cel{background:var(--sup-1);padding:26px 24px;position:relative;transition:background .25s}
+.cel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--info);
+  transition:width .25s}
+.cel:hover{background:var(--sup-2)}
+.cel:hover::before{width:3px}
+.cel h3{font:600 17px/1.3 var(--corpo);margin-bottom:10px}
+.cel p{font-size:14.5px;color:var(--txt-2)}
+.cel .num{font:500 26px/1 var(--dado);color:var(--txt-3);margin-bottom:16px;display:block;
+  transition:color .25s}
+.cel:hover .num{color:var(--info)}
+
+/* diferenciadores */
+.dif{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.bloco{background:var(--sup-1);border:1px solid var(--linha);border-left:3px solid var(--info);
+  padding:28px 26px;border-radius:var(--r);transition:transform .25s,border-color .25s}
+.bloco:hover{transform:translateY(-3px);border-color:var(--linha-forte);border-left-color:var(--info)}
+.bloco h3{font:600 19px/1.25 var(--corpo);margin-bottom:12px}
+.bloco p{font-size:15px;color:var(--txt-2)}
+.bloco .chapa{display:block;margin-bottom:14px}
+
+/* purdue ilustrativo e interactivo */
+.purdue-ilus{display:flex;gap:14px;align-items:flex-end;margin-top:20px;padding-top:18px;
+  border-top:1px solid var(--linha)}
+.pcol{display:flex;flex-direction:column-reverse;gap:3px}
+.pcol i{width:26px;height:9px;background:var(--linha-forte);border-radius:1px;display:block;
+  transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,.7,.35,1),
+  filter .15s,width .15s;cursor:pointer}
+.vis .pcol i{transform:scaleX(1)}
+.vis .pcol i:nth-child(1){transition-delay:.15s}.vis .pcol i:nth-child(2){transition-delay:.3s}
+.vis .pcol i:nth-child(3){transition-delay:.45s}.vis .pcol i:nth-child(4){transition-delay:.6s}
+.vis .pcol i:nth-child(5){transition-delay:.75s}
+.pcol i:hover{filter:brightness(1.35);width:34px}
+.pcol i.a{background:var(--normal)} .pcol i.m{background:var(--atencao)} .pcol i.n{background:var(--critico)}
+.pleg{font-size:12px;color:var(--txt-3);line-height:1.5}
+.pleg b{display:block;color:var(--txt-2);font:500 12px var(--dado);min-height:16px;margin-bottom:4px}
+
+/* módulos */
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linha);
+  border:1px solid var(--linha)}
+.mod{background:var(--sup-1);padding:20px 18px;position:relative;transition:background .2s}
+.mod::after{content:"";position:absolute;left:0;right:100%;top:0;height:2px;background:var(--info);
+  transition:right .25s}
+.mod:hover{background:var(--sup-2)}
+.mod:hover::after{right:0}
+.mod b{font:600 14.5px var(--corpo);display:block;margin-bottom:6px}
+.mod span{font-size:13px;color:var(--txt-3);line-height:1.5;display:block}
+
+/* segurança */
+.seg{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:start}
+.lista{list-style:none;margin-top:22px}
+.lista li{padding:13px 0 13px 26px;border-bottom:1px solid var(--linha);font-size:15px;
+  color:var(--txt-2);position:relative}
+.lista li:last-child{border-bottom:none}
+.lista li::before{content:"";position:absolute;left:0;top:19px;width:9px;height:9px;
+  border:1.5px solid var(--normal);border-radius:1px;transition:background .3s}
+.lista li:hover::before{background:var(--normal)}
+.lista li b{color:var(--txt);font-weight:500}
+.painel-lat{background:var(--sup-1);border:1px solid var(--linha);border-radius:var(--r);padding:24px}
+.painel-lat h3{font:600 12px/1 var(--sig);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--txt-3);margin-bottom:18px}
+.linha-dado{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--linha);
+  font-size:14px}
+.linha-dado span{color:var(--txt-2)}
+.linha-dado b{font:500 13.5px var(--dado)}
+.ok{color:var(--normal)} .mau{color:var(--critico)}
+
+/* demonstração interactiva da cadeia */
+.demo-cadeia{margin-top:18px;padding-top:16px;border-top:1px solid var(--linha)}
+.demo-cadeia .dica{font-size:12.5px;color:var(--txt-3);margin-bottom:12px;line-height:1.5}
+.reg{display:grid;grid-template-columns:26px 1fr 92px;gap:8px;align-items:center;
+  padding:7px 8px;border:1px solid var(--linha);border-radius:2px;margin-bottom:6px;
+  background:var(--sup-0);transition:border-color .3s,background .3s}
+.reg .seq{font:500 12px var(--dado);color:var(--txt-3)}
+.reg .acc{font:400 12.5px var(--dado);color:var(--txt-2);outline:none;border-bottom:1px dashed transparent;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reg .acc:hover,.reg .acc:focus{border-bottom-color:var(--txt-3);color:var(--txt)}
+.reg .h{font:400 11px var(--dado);color:var(--txt-3);text-align:right}
+.reg.verificando{border-color:var(--info)}
+.reg.integra{border-color:var(--normal)}
+.reg.adulterada{border-color:var(--critico);background:rgba(196,69,63,.06)}
+.reg.adulterada .acc{color:var(--critico)}
+.btn-demo{margin-top:10px;width:100%;padding:10px;background:none;border:1px solid var(--linha-forte);
+  border-radius:var(--r);color:var(--txt);font:500 13.5px var(--corpo);cursor:pointer;
+  transition:background .15s,border-color .15s}
+.btn-demo:hover{background:var(--sup-2);border-color:var(--txt-3)}
+.btn-demo:disabled{opacity:.5;cursor:wait}
+.veredito{margin-top:10px;font:500 13px var(--dado);min-height:18px}
+
+/* como se compra */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:p}
+.passo{position:relative;padding-top:38px}
+.passo::before{counter-increment:p;content:"0" counter(p);position:absolute;top:0;left:0;
+  font:500 22px/1 var(--dado);color:var(--info)}
+.passo::after{content:"";position:absolute;top:10px;left:38px;right:-11px;height:1px;background:var(--linha);
+  transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,.7,.35,1)}
+.passo.vis::after{transform:scaleX(1)}
+.passo:nth-child(2)::after{transition-delay:.25s}.passo:nth-child(3)::after{transition-delay:.5s}
+.passo:last-child::after{display:none}
+.passo b{font:600 15.5px var(--corpo);display:block;margin-bottom:8px}
+.passo p{font-size:14px;color:var(--txt-2)}
+
+/* faq */
+details{border-bottom:1px solid var(--linha)}
+summary{padding:18px 0;cursor:pointer;font:500 16px var(--corpo);list-style:none;
+  display:flex;align-items:center;gap:12px;transition:color .2s}
+summary:hover{color:var(--info)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:400 18px var(--dado);color:var(--info);flex:0 0 14px;
+  transition:transform .25s}
+details[open] summary::before{content:"–"}
+details[open] p{animation:abrefaq .35s ease}
+@keyframes abrefaq{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+details p{padding:0 0 20px 26px;color:var(--txt-2);font-size:15px;max-width:70ch}
+
+/* cta final */
+.cta{padding:82px 0;text-align:center;border-bottom:1px solid var(--linha)}
+.cta h2{max-width:20ch;margin:0 auto}
+.cta .intro{margin:16px auto 30px}
+
+footer{padding:46px 0 60px}
+.rodape{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}
+.rodape-col b{font:600 10px/1 var(--sig);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--txt-3);display:block;margin-bottom:14px}
+.rodape-col a{display:block;font-size:14px;color:var(--txt-2);text-decoration:none;padding:5px 0}
+.rodape-col a:hover{color:var(--txt)}
+.rodape-fim{margin-top:40px;padding-top:22px;border-top:1px solid var(--linha);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--txt-3)}
+
+@media(max-width:900px){
+  .grid3,.mods,.passos,.dif,.seg{grid-template-columns:1fr}
+  .passo::after{display:none}
+  nav.links{display:none}
+  section{padding:56px 0}
+  .heroi{padding:60px 0 52px}
+  .tracos{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rvl,.ent{opacity:1;transform:none}
+  .pcol i{transform:scaleX(1)}
+  .passo::after{transform:scaleX(1)}
+  .cab-sec h2::after{width:64px}
+  .varrimento,.brilho{display:none}
+  .tracos path.desenha{stroke-dashoffset:0}
+  .tracos path.fluxo{opacity:.9}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <span class="brand">MAKELA ELITE</span>
-  <nav>
-    <a href="#plataforma">Plataforma</a>
-    <a href="#verificacao">Verificação</a>
-    <a href="#aquisicao">Como se adquire</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+<header id="topo-fixo">
+  <div class="env topo">
+    <a href="#" class="marca"><span class="selo">M</span><b>MAKELA ELITE</b></a>
+    <nav class="links">
+      <a href="#problema">Porquê</a>
+      <a href="#diferenca">Diferença</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#comprar">Como se adquire</a>
+    </nav>
+    <a href="#demo" class="btn btn-p">Pedir demonstração</a>
+  </div>
 </header>
 
-<section class="hero">
-  <h1>Governança, risco e conformidade para infraestruturas críticas angolanas.</h1>
-  <p>
-    Plataforma multi-inquilino para operadores de petróleo e gás, energia e
-    telecomunicações: catálogo de ativos IT/OT com modelo Purdue, registo de
-    riscos com quantificação financeira em Kwanza, e conformidade contínua com
-    o Decreto 263/25, a Lei 7/17 e a Lei 22/11 — com exportação em português
-    para inspeção do CNC.
-  </p>
-  <div class="note">
-    Esta plataforma não abre contas a quem preenche um formulário. O acesso
-    nasce de um contrato assinado e de aprovisionamento controlado — como deve
-    ser numa plataforma que guarda a postura de segurança de infraestrutura
-    crítica nacional.
+<!-- ============================ HERÓI ============================ -->
+<div class="heroi">
+  <div class="varrimento" aria-hidden="true"></div>
+  <div class="brilho" id="brilho" aria-hidden="true"></div>
+  <!-- Traçados de condutas: linhas dinâmicas de desenho de engenharia -->
+  <svg class="tracos" viewBox="0 0 640 460" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path class="desenha"    d="M0 96 H210 V208 H430 V150 H560"/>
+    <path class="desenha d2" d="M40 320 H180 V240 H352 V300 H520 V208"/>
+    <path class="desenha d3" d="M120 420 H300 V352 H480 V300"/>
+    <path class="fluxo"      d="M0 96 H210 V208 H430 V150 H560"/>
+    <path class="fluxo f2"   d="M40 320 H180 V240 H352 V300 H520 V208"/>
+    <path class="fluxo f3"   d="M120 420 H300 V352 H480 V300"/>
+    <rect x="552" y="142" width="16" height="16"/>
+    <rect x="512" y="200" width="16" height="16"/>
+    <rect x="472" y="292" width="16" height="16"/>
+    <circle class="no"    cx="210" cy="208" r="3.5"/>
+    <circle class="no p2" cx="352" cy="240" r="3.5"/>
+    <circle class="no p3" cx="300" cy="352" r="3.5"/>
+  </svg>
+  <div class="env">
+    <span class="chapa ent">GRC para indústria e petróleo e gás · Angola e África</span>
+    <h1 class="ent e2">A conformidade não se declara. <em>Prova-se.</em></h1>
+    <p class="sub ent e3">
+      Plataforma de governação, risco e conformidade construída para quem opera plataformas,
+      terminais, refinarias e minas — onde uma falha de cibersegurança não é um incidente
+      informático, é uma paragem de produção ou uma pessoa em risco.
+    </p>
+    <div class="accoes ent e4">
+      <a href="#demo" class="btn btn-p btn-g">Pedir demonstração<span class="seta">→</span></a>
+      <a href="#diferenca" class="btn btn-s btn-g">Ver o que nos distingue</a>
+    </div>
+    <p class="nota-heroi ent e5">
+      IEC 62443 · ISO/IEC 27001:2022 · NIST CSF · Interface e relatórios em português de Angola
+    </p>
+  </div>
+</div>
+
+<div class="sectores">
+  <div class="env">
+    <span class="chapa">Construído para</span>
+    <span class="s">Exploração e produção</span>
+    <span class="s">FPSO e offshore</span>
+    <span class="s">Refinação</span>
+    <span class="s">Terminais e armazenagem</span>
+    <span class="s">Mineração</span>
+    <span class="s">Energia e água</span>
+    <span class="s">Portos e logística</span>
+  </div>
+</div>
+
+<!-- ============================ PROBLEMA ============================ -->
+<section id="problema">
+  <div class="env">
+    <div class="cab-sec rvl">
+      <span class="chapa">O problema</span>
+      <h2>As ferramentas de GRC foram feitas para escritórios, não para instalações</h2>
+      <p class="intro">
+        Foram desenhadas para gerir políticas e controlos de TI. Depois foram adaptadas
+        ao mundo industrial acrescentando um campo de texto onde se escreve “PLC”.
+        É por isso que acabam por viver em folhas de cálculo.
+      </p>
+    </div>
+    <div class="grid3">
+      <div class="cel rvl">
+        <span class="num">01</span>
+        <h3>Não conhecem o terreno</h3>
+        <p>Não sabem o que é uma zona, uma conduta, um nível de segurança alvo ou um
+        sistema instrumentado de segurança. Sem isso, a avaliação 62443 continua a
+        fazer-se em Excel.</p>
+      </div>
+      <div class="cel rvl" style="--d:.12s">
+        <span class="num">02</span>
+        <h3>Assumem que há rede</h3>
+        <p>O engenheiro que tem de responder ao questionário está numa plataforma com
+        VSAT intermitente, ou numa sala de máquinas sem sinal. Uma aplicação que exige
+        ligação permanente não é usada — é contornada.</p>
+      </div>
+      <div class="cel rvl" style="--d:.24s">
+        <span class="num">03</span>
+        <h3>Falam a língua errada</h3>
+        <p>Relatórios e formação em inglês, terminologia de TI, obrigações modeladas
+        para a Europa. O trabalho de traduzir para a realidade angolana fica todo do
+        lado do cliente.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="plataforma">
-  <h2>Concebida para os sectores que não podem parar</h2>
-  <div class="sectors">
-    <span>Petróleo e Gás Upstream</span><span>Midstream e Terminais</span>
-    <span>Energia</span><span>Água</span><span>Telecomunicações</span>
-    <span>Banca</span><span>Transportes</span>
-  </div>
-  <div class="grid" style="margin-top:1.4rem">
-    <div class="card">
-      <h3>Ativos IT/OT com modelo Purdue</h3>
-      <p>Hierarquia supervisora obrigatória, perfil de ameaça por protocolo
-      (Modbus, DNP3, OPC-UA) e verificação geoespacial de auditorias no local.</p>
+<!-- ============================ DIFERENÇA ============================ -->
+<section id="diferenca">
+  <div class="env">
+    <div class="cab-sec rvl">
+      <span class="chapa">A diferença</span>
+      <h2>Quatro decisões que nenhuma plataforma generalista tomou</h2>
     </div>
-    <div class="card">
-      <h3>Risco quantificado em Kwanza</h3>
-      <p>Impacto operacional, de segurança e ambiental; índice de perda por
-      paragem com preço Brent e taxa de referência do BNA.</p>
-    </div>
-    <div class="card">
-      <h3>Conformidade angolana nativa</h3>
-      <p>Decreto 263/25, Lei 7/17 e Lei 22/11 mapeados contra IEC 62443 e
-      ISO 27001, com livro de auditoria em português profissional.</p>
-    </div>
-    <div class="card">
-      <h3>Soberania de dados</h3>
-      <p>Perfil SaaS ou instância soberana, região de dados contratada, e
-      proxy de saída que remove identificadores operacionais antes de
-      qualquer chamada a serviços externos de IA.</p>
+    <div class="dif">
+
+      <div class="bloco rvl">
+        <span class="chapa">Modelo OT nativo</span>
+        <h3>Zonas, condutas e níveis de segurança como entidades reais</h3>
+        <p>
+          O modelo Purdue não é um campo de texto: é a estrutura do sistema. Cada zona
+          tem nível de segurança alvo e alcançado, com a lacuna calculada requisito a
+          requisito. O fluxo completo da IEC 62443-3-2, do particionamento à
+          especificação de requisitos de cibersegurança.
+        </p>
+        <div class="purdue-ilus" id="purdue">
+          <div class="pcol">
+            <i class="n" data-nv="Nível 0 — Processo físico · cobertura crítica"></i>
+            <i class="m" data-nv="Nível 1 — Controlo básico · cobertura parcial"></i>
+            <i class="m" data-nv="Nível 2 — Supervisão · cobertura parcial"></i>
+            <i class="a" data-nv="Nível 3 — Operações · cobertura adequada"></i>
+            <i class="a" data-nv="Nível 4 — Empresa · cobertura adequada"></i>
+          </div>
+          <div class="pleg"><b id="pleg-dyn">Passe o cursor pelos níveis.</b>
+          Cobertura de controlos por nível, do processo (em baixo)
+          à empresa (em cima). Vermelho no nível 0 é uma conversa muito diferente
+          de vermelho no nível 4.</div>
+        </div>
+      </div>
+
+      <div class="bloco rvl" style="--d:.1s">
+        <span class="chapa">Consequência primeiro</span>
+        <h3>O risco mede-se em produção, ambiente e pessoas</h3>
+        <p>
+          Confidencialidade, integridade e disponibilidade não chegam. Avaliamos também
+          segurança de pessoas, libertação ambiental, diferimento de produção,
+          integridade da medição fiscal e dano ao activo — nas dimensões que o gestor da
+          instalação já usa. A análise gravata-borboleta liga barreiras a controlos
+          reais, e a degradação de uma barreira aparece como aumento de risco.
+        </p>
+      </div>
+
+      <div class="bloco rvl" style="--d:.2s">
+        <span class="chapa">Funciona sem rede</span>
+        <h3>Avaliações de campo offline, a sério</h3>
+        <p>
+          O engenheiro descarrega o pacote de trabalho, atravessa de helicóptero, responde
+          ao questionário na sala de controlo sem qualquer sinal, fotografa o armário,
+          lê o código do activo — e sincroniza quando voltar, com resolução explícita
+          de conflitos. Setenta e duas horas de autonomia.
+        </p>
+      </div>
+
+      <div class="bloco rvl" style="--d:.3s">
+        <span class="chapa">Prova verificável</span>
+        <h3>Um registo de auditoria que ninguém pode reescrever</h3>
+        <p>
+          Cada alteração de estado entra numa cadeia encadeada por hash, apenas-anexar,
+          independente por organização. Se alguém adulterar um registo histórico — mesmo
+          com privilégios de administrador de base de dados — a verificação aponta o
+          registo exacto. O estado da cadeia está na página inicial, não escondido nas
+          definições. <a href="#seguranca" style="color:var(--info)">Experimente abaixo.</a>
+        </p>
+      </div>
+
     </div>
   </div>
 </section>
 
-<section id="verificacao">
-  <h2>Registo de auditoria imutável — verifique aqui</h2>
-  <p style="max-width:44rem; color:var(--muted); margin-bottom:1rem;">
-    Em vez de testemunhos, uma demonstração real da característica: cada ação
-    na plataforma é encadeada por SHA-256 ao registo anterior. Altere um
-    carácter de qualquer entrada abaixo e verifique — a cadeia quebra e a
-    adulteração torna-se evidente.
-  </p>
-  <div class="ledger">
-    <table id="chain-table">
-      <thead><tr><th>#</th><th>Ação registada</th><th>Hash encadeado (SHA-256)</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <p class="tamper">As células da coluna «Ação registada» são editáveis — experimente adulterar uma.</p>
-    <button id="verify-btn">Verificar cadeia de auditoria</button>
-    <div id="verify-result"></div>
+<!-- ============================ MÓDULOS ============================ -->
+<section id="modulos">
+  <div class="env">
+    <div class="cab-sec rvl">
+      <span class="chapa">Cobertura</span>
+      <h2>Uma plataforma, o ciclo completo</h2>
+      <p class="intro">Licenciamento por módulos — começa pelo que precisa agora e acrescenta o resto quando fizer sentido.</p>
+    </div>
+    <div class="mods" id="mods">
+      <div class="mod rvl"><b>Instalações</b><span>Entidades, unidades, instalações, áreas de processo, estrutura de joint venture</span></div>
+      <div class="mod rvl"><b>Activos OT e TI</b><span>Inventário completo, níveis Purdue, firmware, protocolos, ciclo de vida</span></div>
+      <div class="mod rvl"><b>Zonas e condutas</b><span>Modelo 62443, SL alvo e alcançado, diagrama navegável</span></div>
+      <div class="mod rvl"><b>Vulnerabilidades</b><span>Avisos ICS, correspondência por firmware, priorização sensível a OT</span></div>
+      <div class="mod rvl"><b>Risco</b><span>Registo, matriz configurável, gravata-borboleta, apetite e tolerância</span></div>
+      <div class="mod rvl"><b>Referenciais</b><span>62443, ISO 27001, 27701, NIST CSF, CIS, COSO, com cruzamento</span></div>
+      <div class="mod rvl"><b>Avaliações</b><span>Lacunas, maturidade, auditoria interna e externa, amostragem, campo offline</span></div>
+      <div class="mod rvl"><b>Evidências</b><span>Cofre imutável, validade, reutilização entre referenciais</span></div>
+      <div class="mod rvl"><b>Constatações</b><span>Origem unificada, causa-raiz, acções correctivas, verificação de eficácia</span></div>
+      <div class="mod rvl"><b>Políticas</b><span>Autoria, aprovação, atestações, excepções com prazo</span></div>
+      <div class="mod rvl"><b>Obrigações</b><span>Registo regulamentar, aplicabilidade, vigilância de alterações</span></div>
+      <div class="mod rvl"><b>Fornecedores</b><span>Diligência, contratos, cláusulas, custos, conteúdo local</span></div>
+      <div class="mod rvl"><b>Acesso remoto</b><span>Pedido, aprovação, janela temporal, evidência de sessão</span></div>
+      <div class="mod rvl"><b>Incidentes</b><span>Manuais de resposta, relógios de notificação regulamentar</span></div>
+      <div class="mod rvl"><b>Continuidade</b><span>Análise de impacto, planos, exercícios com cenários OT</span></div>
+      <div class="mod rvl"><b>Relatórios</b><span>Conselho, regulador, certificação, com hash de verificação</span></div>
+    </div>
   </div>
 </section>
 
-<section id="aquisicao">
-  <h2>Como se adquire</h2>
-  <p style="max-width:44rem; color:var(--muted); margin-bottom:1.2rem;">
-    Não existe registo automático — deliberadamente. Uma conta nesta
-    plataforma nasce de um contrato, e o processo de venda é a primeira prova
-    de seriedade que lhe damos.
-  </p>
-  <ol class="acquire">
-    <li><b>Demonstração.</b> Contacte-nos; qualificamos o âmbito — instalações,
-      módulos, perfil de implantação (SaaS ou soberano) — e apresentamos a
-      plataforma com dados do seu sector.</li>
-    <li><b>Contrato.</b> Proposta e contrato assinado. Nada é aprovisionado
-      antes desta etapa.</li>
-    <li><b>Aprovisionamento.</b> Emitimos a licença assinada
-      criptograficamente e provisionamos a instância na região de dados
-      contratada.</li>
-    <li><b>Primeiro administrador.</b> Um único convite, de uso único, válido
-      72 horas, com autenticação multifator obrigatória na primeira sessão. A
-      partir daqui é a sua equipa — nunca a nossa — que gere os acessos.</li>
-    <li><b>Arranque assistido.</b> Entidade legal, instalações, referenciais
-      aplicáveis, importação de ativos e primeira avaliação de lacunas: painel
-      com significado em 30 minutos.</li>
-  </ol>
+<!-- ============================ SEGURANÇA ============================ -->
+<section id="seguranca">
+  <div class="env">
+    <div class="cab-sec rvl">
+      <span class="chapa">Segurança e soberania</span>
+      <h2>Uma plataforma de conformidade tem de passar na sua própria auditoria</h2>
+      <p class="intro">
+        Guardamos a postura de segurança e as vulnerabilidades por corrigir de operadores
+        de infraestrutura crítica. Tratamos isso com o peso que merece.
+      </p>
+    </div>
+    <div class="seg">
+      <div class="rvl">
+        <ul class="lista">
+          <li><b>Isolamento imposto pela base de dados.</b> Segurança ao nível da linha, forçada, com verificação automática que impede qualquer tabela nova de escapar. Uma consulta sem contexto devolve zero registos, nunca todos.</li>
+          <li><b>Implantação soberana.</b> A mesma plataforma corre dentro do seu centro de dados, em Angola, quando a residência de dados o exigir.</li>
+          <li><b>Acesso de suporte só com o seu consentimento.</b> Pedimos, o seu administrador aprova, o acesso expira, e cada acção nossa fica no <em>seu</em> registo de auditoria, visível a si.</li>
+          <li><b>Os dados são seus, sempre.</b> Exportação completa disponível a qualquer momento, incluindo depois de terminar o contrato.</li>
+          <li><b>Autenticação empresarial.</b> Ligação ao seu fornecedor de identidade por OIDC ou SAML, com aprovisionamento automático e autenticação multifactor obrigatória para perfis privilegiados.</li>
+        </ul>
+      </div>
+      <div class="painel-lat rvl" style="--d:.15s" id="painel-cadeia">
+        <h3>Verificação da cadeia de auditoria</h3>
+        <div class="linha-dado"><span>Registos verificados</span><b id="st-regs" data-alvo="4812">0</b></div>
+        <div class="linha-dado"><span>Estado da cadeia</span><b class="ok" id="st-estado">Íntegra</b></div>
+        <div class="linha-dado"><span>Última verificação</span><b id="st-quando">06:00 WAT</b></div>
+        <div class="linha-dado"><span>Sequência inicial</span><b>1</b></div>
+        <div class="linha-dado"><span>Algoritmo</span><b>SHA-256</b></div>
+
+        <div class="demo-cadeia">
+          <p class="dica">Demonstração ao vivo com quatro registos de exemplo — as acções
+          são <b style="color:var(--txt-2)">editáveis</b>: adultere uma e verifique. A
+          cadeia quebra no registo exacto.</p>
+          <div id="regs"></div>
+          <button class="btn-demo" id="btn-verificar">Verificar cadeia agora</button>
+          <div class="veredito" id="veredito" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="contacto">
-  <h2>Contacto</h2>
-  <p>Pedidos de demonstração: <a href="mailto:comercial@makelaelite.com">comercial@makelaelite.com</a></p>
-  <p style="color:var(--muted); font-size:0.92rem; margin-top:0.4rem;">
-    Respondemos a entidades operadoras e reguladores. O acesso de fornecedores
-    faz-se exclusivamente por convite do operador, através do portal de terceiros.
-  </p>
+<!-- ============================ COMO SE ADQUIRE ============================ -->
+<section id="comprar">
+  <div class="env">
+    <div class="cab-sec rvl">
+      <span class="chapa">Como se adquire</span>
+      <h2>Não há registo automático — e isso é deliberado</h2>
+      <p class="intro">
+        Uma plataforma que guarda o inventário OT de um operador não abre contas a
+        quem preenche um formulário. Cada organização é provisionada individualmente,
+        com contrato, âmbito e nível de suporte definidos.
+      </p>
+    </div>
+    <div class="passos">
+      <div class="passo rvl">
+        <b>Conversa</b>
+        <p>Demonstração com dados do seu sector e discussão do âmbito: instalações, referenciais, módulos.</p>
+      </div>
+      <div class="passo rvl" style="--d:.15s">
+        <b>Contrato</b>
+        <p>Proposta com perfil de implantação, região de dados, limites e nível de suporte. Assinatura.</p>
+      </div>
+      <div class="passo rvl" style="--d:.3s">
+        <b>Aprovisionamento</b>
+        <p>Criamos a sua organização, emitimos a licença e convidamos o seu primeiro administrador.</p>
+      </div>
+      <div class="passo rvl" style="--d:.45s">
+        <b>Arranque</b>
+        <p>Assistente guiado: entidade, instalações, referenciais, importação de activos, primeira avaliação.</p>
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- ============================ FAQ ============================ -->
+<section>
+  <div class="env" style="max-width:820px">
+    <div class="cab-sec rvl"><span class="chapa">Perguntas frequentes</span><h2>O que costumam perguntar</h2></div>
+
+    <details open>
+      <summary>Os nossos dados podem ficar em Angola?</summary>
+      <p>Sim. Existem dois perfis de implantação com a mesma plataforma: partilhada, numa
+      região africana, ou soberana, dentro do seu centro de dados ou de um centro nacional.
+      A escolha é registada no contrato e fica visível na configuração da sua organização.</p>
+    </details>
+
+    <details>
+      <summary>Funciona mesmo sem ligação, ou só guarda rascunhos?</summary>
+      <p>O módulo de avaliações funciona por completo sem ligação durante 72 horas: responder,
+      fotografar, ler códigos de activo e registar leituras. A sincronização é determinística
+      e, se alguém tiver alterado o mesmo registo entretanto, mostramos o conflito e pedimos
+      uma decisão — nunca sobrescrevemos em silêncio.</p>
+    </details>
+
+    <details>
+      <summary>Substitui o nosso sistema de gestão de manutenção ou o ERP?</summary>
+      <p>Não, e não deve. Espelhamos os dados relevantes de contratos, custos e activos por
+      integração ou importação periódica, e somos fonte de verdade apenas para a parte de
+      risco e conformidade. Tentar substituir o sistema de compras seria uma guerra desnecessária
+      com o departamento financeiro.</p>
+    </details>
+
+    <details>
+      <summary>Incluem o texto oficial das normas ISO e IEC?</summary>
+      <p>Não distribuímos texto de normas, porque são obras protegidas por direitos de autor.
+      Fornecemos o identificador de cada controlo, a nossa própria descrição da intenção e
+      orientação de implementação escrita por nós, em português. Se a sua organização detiver
+      licença das normas, pode anexar o texto oficial ao seu próprio ambiente.</p>
+    </details>
+
+    <details>
+      <summary>Quem tem acesso aos nossos dados do lado do fornecedor?</summary>
+      <p>Ninguém, por omissão. Quando é necessário apoio técnico, pedimos acesso, o seu
+      administrador aprova, o acesso tem âmbito e prazo, e cada acção que praticarmos fica
+      registada no seu registo de auditoria imutável, visível a si.</p>
+    </details>
+
+    <details>
+      <summary>E se decidirmos não renovar?</summary>
+      <p>A exportação completa dos seus dados está disponível a qualquer momento, durante e
+      depois do contrato. Nunca retemos dados como forma de pressão comercial.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ CTA ============================ -->
+<div class="cta" id="demo">
+  <div class="env">
+    <h2 class="rvl">Veja-o com os seus dados</h2>
+    <p class="intro rvl" style="--d:.1s">
+      Uma demonstração de quarenta e cinco minutos, com uma instalação do seu sector
+      e os referenciais que lhe são exigidos. Sem compromisso.
+    </p>
+    <div class="accoes rvl" style="--d:.2s;justify-content:center">
+      <a href="mailto:comercial@makelaelite.com" class="btn btn-p btn-g">Pedir demonstração<span class="seta">→</span></a>
+      <a href="mailto:comercial@makelaelite.com" class="btn btn-s btn-g">Falar com a equipa</a>
+    </div>
+  </div>
+</div>
 
 <footer>
-  <p>Makela Elite — Luanda, Angola. Plataforma de GRC para infraestruturas críticas.</p>
-  <p style="margin-top:0.4rem;">© 2026 Makela Elite. Sem registo automático de contas; acesso apenas por contrato.</p>
+  <div class="env">
+    <div class="rodape">
+      <div class="rodape-col" style="max-width:280px">
+        <a href="#" class="marca" style="margin-bottom:14px"><span class="selo">M</span><b>MAKELA ELITE</b></a>
+        <p style="font-size:13.5px;color:var(--txt-3);line-height:1.6">
+          Governação, risco e conformidade para a indústria e o sector petrolífero.
+          Luanda e Lisboa.
+        </p>
+      </div>
+      <div class="rodape-col">
+        <b>Produto</b>
+        <a href="#diferenca">O que nos distingue</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#comprar">Como se adquire</a>
+      </div>
+      <div class="rodape-col">
+        <b>Referenciais</b>
+        <a href="#">IEC 62443</a>
+        <a href="#">ISO/IEC 27001</a>
+        <a href="#">ISO/IEC 27701</a>
+        <a href="#">NIST CSF</a>
+      </div>
+      <div class="rodape-col">
+        <b>Empresa</b>
+        <a href="#">Sobre</a>
+        <a href="#">Centro de confiança</a>
+        <a href="#">Estado do serviço</a>
+        <a href="mailto:comercial@makelaelite.com">Contacto</a>
+      </div>
+      <div class="rodape-col">
+        <b>Acesso</b>
+        <a href="https://app.makelaelite.com">Entrar na plataforma</a>
+        <a href="https://portal.makelaelite.com">Portal de fornecedores</a>
+        <a href="#">Documentação</a>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <span>© 2026 Makela Elite. Todos os direitos reservados.</span>
+      <span>Privacidade · Termos · Subcontratantes · Política de segurança</span>
+    </div>
+  </div>
 </footer>
 
 <script>
-  // Painel de verificação da cadeia de auditoria: SHA-256 real via WebCrypto.
-  const entries = [
-    "LOGIN_SUCCESS utilizador=ciso@operadora.ao",
-    "ASSET_CREATED tag=17-PLC-002 nivel_purdue=1",
-    "RISK_CREATED risco=Firmware desatualizado estado=Identified",
-    "FOUR_EYES_APPROVAL risco aprovado pelo CISO",
-  ];
-  const GENESIS = "0".repeat(64);
+(function(){
+"use strict";
+var movReduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  async function sha256Hex(text) {
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-    return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
-  }
+/* ---------- revelação por scroll ---------- */
+var alvos = document.querySelectorAll(".rvl");
+if (movReduzido || !("IntersectionObserver" in window)) {
+  alvos.forEach(function(el){ el.classList.add("vis"); });
+} else {
+  var obs = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("vis"); obs.unobserve(e.target); }
+    });
+  }, {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+  alvos.forEach(function(el){ obs.observe(el); });
+  // escalonamento automático da grelha de módulos
+  document.querySelectorAll("#mods .mod").forEach(function(el, i){
+    el.style.setProperty("--d", (i % 4) * 0.08 + "s");
+  });
+}
 
-  async function buildChain() {
-    const tbody = document.querySelector("#chain-table tbody");
-    tbody.innerHTML = "";
-    let previous = GENESIS;
-    for (let i = 0; i < entries.length; i++) {
-      previous = await sha256Hex(previous + "|" + entries[i]);
-      const row = document.createElement("tr");
-      row.innerHTML = `<td>${i + 1}</td><td contenteditable="true">${entries[i]}</td><td class="hash">${previous}</td>`;
-      tbody.appendChild(row);
-    }
-  }
+/* ---------- sombra do topo + scrollspy ---------- */
+var topo = document.getElementById("topo-fixo");
+addEventListener("scroll", function(){
+  topo.classList.toggle("desl", scrollY > 8);
+}, {passive:true});
 
-  async function verifyChain() {
-    const rows = [...document.querySelectorAll("#chain-table tbody tr")];
-    const result = document.getElementById("verify-result");
-    let previous = GENESIS;
-    for (const row of rows) {
-      const action = row.children[1].textContent;
-      const stored = row.children[2].textContent.trim();
-      previous = await sha256Hex(previous + "|" + action);
-      if (previous !== stored) {
-        result.textContent = "✗ Cadeia quebrada na entrada " + row.children[0].textContent +
-          " — adulteração detetada.";
-        result.className = "bad";
-        return;
+var ligacoes = document.querySelectorAll("nav.links a");
+var seccoes = [];
+ligacoes.forEach(function(a){
+  var alvo = document.querySelector(a.getAttribute("href"));
+  if (alvo) seccoes.push({a:a, el:alvo});
+});
+if ("IntersectionObserver" in window) {
+  var spy = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if (e.isIntersecting) {
+        ligacoes.forEach(function(a){ a.classList.remove("actual"); });
+        var s = seccoes.find(function(s){ return s.el === e.target; });
+        if (s) s.a.classList.add("actual");
       }
-    }
-    result.textContent = "✓ Cadeia íntegra: nenhuma entrada foi adulterada.";
-    result.className = "ok";
-  }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  seccoes.forEach(function(s){ spy.observe(s.el); });
+}
 
-  buildChain();
-  document.getElementById("verify-btn").addEventListener("click", verifyChain);
+/* ---------- brilho que segue o cursor no herói ---------- */
+var heroi = document.querySelector(".heroi"), brilho = document.getElementById("brilho");
+if (!movReduzido && brilho && matchMedia("(pointer:fine)").matches) {
+  heroi.addEventListener("mousemove", function(ev){
+    var r = heroi.getBoundingClientRect();
+    brilho.style.left = (ev.clientX - r.left) + "px";
+    brilho.style.top  = (ev.clientY - r.top) + "px";
+  }, {passive:true});
+}
+
+/* ---------- contador do painel ---------- */
+// Separador de milhares por espaço fino, como no resto do produto.
+function formataNum(n){
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+function animaContador(el){
+  var alvo = parseInt(el.dataset.alvo, 10);
+  if (movReduzido) { el.textContent = formataNum(alvo); return; }
+  var inicio = null, dur = 1400;
+  function passo(t){
+    if (!inicio) inicio = t;
+    var p = Math.min((t - inicio) / dur, 1);
+    var suave = 1 - Math.pow(1 - p, 3);
+    el.textContent = formataNum(Math.round(alvo * suave));
+    if (p < 1) requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+}
+var stRegs = document.getElementById("st-regs");
+// Sem animação não há nada por que esperar: o valor final é imediato.
+if (movReduzido || !("IntersectionObserver" in window)) {
+  animaContador(stRegs);
+} else {
+  var obsNum = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if (e.isIntersecting) { animaContador(stRegs); obsNum.disconnect(); }
+    });
+  }, {threshold:.6});
+  obsNum.observe(stRegs);
+}
+
+/* ---------- purdue interactivo ---------- */
+var plegDyn = document.getElementById("pleg-dyn");
+document.querySelectorAll("#purdue .pcol i").forEach(function(barra){
+  barra.addEventListener("mouseenter", function(){ plegDyn.textContent = barra.dataset.nv; });
+  barra.addEventListener("focus", function(){ plegDyn.textContent = barra.dataset.nv; });
+  barra.setAttribute("tabindex", "0");
+});
+document.getElementById("purdue").addEventListener("mouseleave", function(){
+  plegDyn.textContent = "Passe o cursor pelos níveis.";
+});
+
+/* ---------- demonstração da cadeia de auditoria (SHA-256 real) ---------- */
+var GENESE = "0".repeat(64);
+var accoes = [
+  "avaliacao 62443 zona A concluida",
+  "activo 17-PLC-002 actualizado",
+  "excepcao de firewall aprovada",
+  "relatorio CNC exportado"
+];
+var contentorRegs = document.getElementById("regs");
+var btnVerificar = document.getElementById("btn-verificar");
+var veredito = document.getElementById("veredito");
+var stEstado = document.getElementById("st-estado");
+var stQuando = document.getElementById("st-quando");
+var hashesGuardados = [];
+
+function sha256Hex(texto){
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto))
+    .then(function(d){
+      return Array.prototype.map.call(new Uint8Array(d), function(b){
+        return b.toString(16).padStart(2, "0");
+      }).join("");
+    });
+}
+
+function construirCadeia(){
+  contentorRegs.innerHTML = "";
+  hashesGuardados = [];
+  var anterior = GENESE, cadeia = Promise.resolve();
+  accoes.forEach(function(accao, i){
+    cadeia = cadeia.then(function(){
+      return sha256Hex(anterior + "|" + accao).then(function(h){
+        anterior = h;
+        hashesGuardados.push(h);
+        var linha = document.createElement("div");
+        linha.className = "reg";
+        linha.innerHTML =
+          '<span class="seq">' + String(i + 1).padStart(2, "0") + "</span>" +
+          '<span class="acc" contenteditable="true" spellcheck="false"></span>' +
+          '<span class="h">' + h.slice(0, 10) + "…</span>";
+        linha.querySelector(".acc").textContent = accao;
+        contentorRegs.appendChild(linha);
+      });
+    });
+  });
+  return cadeia;
+}
+
+function espera(ms){
+  return new Promise(function(r){ setTimeout(r, movReduzido ? 0 : ms); });
+}
+
+function verificarCadeia(){
+  btnVerificar.disabled = true;
+  veredito.textContent = "";
+  veredito.className = "veredito";
+  var linhas = Array.prototype.slice.call(contentorRegs.querySelectorAll(".reg"));
+  linhas.forEach(function(l){ l.classList.remove("integra", "adulterada", "verificando"); });
+  var anterior = GENESE, quebrou = -1, cadeia = Promise.resolve();
+
+  linhas.forEach(function(linha, i){
+    cadeia = cadeia.then(function(){
+      if (quebrou >= 0) return;
+      linha.classList.add("verificando");
+      return espera(340).then(function(){
+        return sha256Hex(anterior + "|" + linha.querySelector(".acc").textContent);
+      }).then(function(h){
+        linha.classList.remove("verificando");
+        if (h === hashesGuardados[i]) {
+          linha.classList.add("integra");
+          anterior = h;
+        } else {
+          linha.classList.add("adulterada");
+          quebrou = i;
+        }
+      });
+    });
+  });
+
+  cadeia.then(function(){
+    var agora = new Date(Date.now() + 36e5); // WAT = UTC+1
+    stQuando.textContent = String(agora.getUTCHours()).padStart(2,"0") + ":" +
+                           String(agora.getUTCMinutes()).padStart(2,"0") + " WAT";
+    if (quebrou < 0) {
+      stEstado.textContent = "Íntegra"; stEstado.className = "ok";
+      veredito.textContent = "✓ Cadeia íntegra — nenhum registo foi adulterado.";
+      veredito.classList.add("ok");
+    } else {
+      stEstado.textContent = "Adulterada"; stEstado.className = "mau";
+      veredito.textContent = "✗ Quebra no registo " + String(quebrou + 1).padStart(2, "0") +
+        " — adulteração detectada exactamente onde ocorreu.";
+      veredito.classList.add("mau");
+    }
+    btnVerificar.disabled = false;
+  });
+}
+
+if (window.crypto && crypto.subtle) {
+  construirCadeia();
+  btnVerificar.addEventListener("click", verificarCadeia);
+} else {
+  document.querySelector(".demo-cadeia").style.display = "none";
+}
+})();
 </script>
 </body>
 </html>
