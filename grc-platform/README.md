@@ -6,7 +6,7 @@ application over PostgreSQL with Row-Level Security, an OpenRouter-backed AI
 gateway with outbound data scrubbing, and Portuguese-language regulatory
 reporting (CNC Decreto 263/25 · Lei 7/17 · Lei 22/11).
 
-## The four surfaces
+## The five surfaces
 
 **There is no self-registration anywhere.** Accounts are born from a signed
 contract, provisioned in the control plane. Each surface is a separate
@@ -21,6 +21,7 @@ domain behind a "super admin" role.
 | Control plane / CRM | `admin.makelaelite.com` | Provider staff only | Own realm (`staff_users`), TOTP in-app + physical-key MFA at the fronting proxy, IP allowlist, no client SSO |
 | Client application | `{client}.makelaelite.com` or sovereign instance | Licensed operator | Local accounts with mandatory MFA (OIDC/SAML SSO is the integration point) |
 | Third-party portal | `portal.makelaelite.com` | Client's suppliers | Single-use time-boxed link; no accounts, no app access |
+| Whistleblowing channel | `denuncias.makelaelite.com/?org=<slug>` | Anyone (workers, contractors, third parties) | None — anonymous by default; follow-up via a single secret code |
 
 ### Client account lifecycle
 
@@ -82,6 +83,7 @@ grc-platform/
    psql grc_platform -f database/schema.sql
    psql grc_platform -f database/rls_policies.sql
    psql grc_platform -f database/002_account_architecture.sql
+   psql grc_platform -f database/003_ethics_and_policies.sql
    ```
    Create the three roles described at the top of
    `002_account_architecture.sql` (`grc_app` RLS-bound; `grc_auth` and
@@ -97,6 +99,7 @@ grc-platform/
    streamlit run main.py                                   # client application
    streamlit run control_plane/admin_app.py --server.port 8600   # control plane (admin.)
    streamlit run portal_app/portal.py --server.port 8700         # third-party portal
+   streamlit run denuncias_app/canal.py --server.port 8800       # whistleblowing channel
    uvicorn api.telemetry_api:app --port 8100               # telemetry webhook sidecar
    python -m services.scheduled_jobs                       # daily cron entry point
    # public_site/index.html is static — serve from any web server/CDN
@@ -116,6 +119,31 @@ grc-platform/
    ```bash
    python -m control_plane.create_staff admin@makelaelite.com "Nome" Platform_Admin
    ```
+
+## Whistleblowing channel & policies
+
+The channel is a surface of its own because reporters must never need an
+account — and because the credibility of the whole module rests on the
+provider and the operator being unable to unmask an anonymous reporter:
+
+- Follow-up codes are shown once; only their SHA-256 digest is stored, so a
+  lost code is unrecoverable by anyone, including the operator.
+- Reporter identity is only accepted when the client's Fernet key is
+  reachable; with no key configured the channel accepts anonymous reports
+  only — refusing an identity beats storing it in the clear.
+- Free text is run through the PII masking pipeline before storage.
+- Opening a case, revealing an identity, acknowledging and messaging all
+  land in the client's hash-chained ledger.
+- Deadlines (acknowledgement, feedback) are per-tenant settings. Defaults of
+  7 and 90 days follow the Directive (EU) 2019/1937 reference and are a
+  starting point, not a claim about Angolan law.
+- Handling is restricted to the dedicated `Ethics_Officer` role, whose
+  navigation deliberately excludes the industrial estate.
+
+Policies cover authoring, approval, publication with a 12-month review
+clock, per-version attestations with coverage tracking, and exceptions —
+where a deadline is required by the schema, because an exception without an
+end date is a repealed policy under another name.
 
 ## Public page choices
 

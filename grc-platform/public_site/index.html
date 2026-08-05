@@ -173,10 +173,11 @@ h2{font:600 clamp(25px,3.4vw,34px)/1.15 var(--sig);letter-spacing:0}
 .pleg{font-size:12px;color:var(--txt-3);line-height:1.5}
 .pleg b{display:block;color:var(--txt-2);font:500 12px var(--dado);min-height:16px;margin-bottom:4px}
 
-/* módulos */
-.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linha);
-  border:1px solid var(--linha)}
-.mod{background:var(--sup-1);padding:20px 18px;position:relative;transition:background .2s}
+/* módulos — separadores por borda (e não por fundo com gap), para que uma
+   última linha incompleta não deixe blocos vazios da cor da linha */
+.mods{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linha)}
+.mod{background:var(--sup-1);padding:20px 18px;position:relative;transition:background .2s;
+  border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);margin:-0.5px}
 .mod::after{content:"";position:absolute;left:0;right:100%;top:0;height:2px;background:var(--info);
   transition:right .25s}
 .mod:hover{background:var(--sup-2)}
@@ -481,6 +482,7 @@ footer{padding:46px 0 60px}
       <div class="mod rvl"><b>Evidências</b><span>Cofre imutável, validade, reutilização entre referenciais</span></div>
       <div class="mod rvl"><b>Constatações</b><span>Origem unificada, causa-raiz, acções correctivas, verificação de eficácia</span></div>
       <div class="mod rvl"><b>Políticas</b><span>Autoria, aprovação, atestações, excepções com prazo</span></div>
+      <div class="mod rvl"><b>Canal de denúncias</b><span>Comunicação anónima, diálogo com o denunciante, prazos de resposta</span></div>
       <div class="mod rvl"><b>Obrigações</b><span>Registo regulamentar, aplicabilidade, vigilância de alterações</span></div>
       <div class="mod rvl"><b>Fornecedores</b><span>Diligência, contratos, cláusulas, custos, conteúdo local</span></div>
       <div class="mod rvl"><b>Acesso remoto</b><span>Pedido, aprovação, janela temporal, evidência de sessão</span></div>

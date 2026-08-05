@@ -23,7 +23,7 @@ from utils import audit, auth
 from utils.tabelas import mostrar_tabela
 
 INVITABLE_ROLES = ["Org_Admin", "CISO", "Asset_Manager", "OT_Engineer",
-                   "Compliance_Officer", "CNC_Auditor"]
+                   "Compliance_Officer", "Ethics_Officer", "CNC_Auditor"]
 
 
 def render():

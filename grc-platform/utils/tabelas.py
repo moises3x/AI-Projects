@@ -38,6 +38,12 @@ ROTULOS = {
     "subscription_status": "Subscrição", "license_valid_until": "Licença válida até",
     "support_tier": "Nível de suporte", "angolan_tax_id_nif": "NIF",
     "snapshot_date": "Data", "cspi_score": "CSPI",
+    "case_reference": "Referência", "category": "Natureza", "facility": "Instalação",
+    "severity": "Severidade", "is_anonymous": "Anónima", "received_at": "Recebida em",
+    "acknowledged_at": "Aviso de receção", "closed_at": "Encerrada em", "outcome": "Resultado",
+    "version": "Versão", "framework_reference": "Controlo de referência",
+    "published_at": "Publicada em", "review_due": "Revisão até",
+    "justification": "Justificação", "policy_version": "Versão", "attested_at": "Atestada em",
 }
 
 COLUNAS_MOEDA = {"aoa_financial_exposure"}

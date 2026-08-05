@@ -14,12 +14,18 @@ RESTRICTED_AUDITOR_PAGES = ["ASSET_EDIT", "RISK_DELETE", "BILLING"]
 ROLE_NAVIGATION = {
     "Org_Admin": [
         "DASHBOARD", "USER_MANAGEMENT", "ASSET_CATALOG", "RISK_REGISTER",
-        "MOC_WORKFLOW", "COMPLIANCE_ENGINE", "AI_ASSISTANT", "VENDOR_PORTAL",
-        "INCIDENT_CENTER", "TELEMETRY_HUB", "BILLING",
+        "MOC_WORKFLOW", "COMPLIANCE_ENGINE", "POLICIES", "WHISTLEBLOWING",
+        "AI_ASSISTANT", "VENDOR_PORTAL", "INCIDENT_CENTER", "TELEMETRY_HUB",
+        "BILLING",
+    ],
+    # Separação de funções: quem trata ética vê o canal e as políticas,
+    # e nada da infraestrutura industrial.
+    "Ethics_Officer": [
+        "WHISTLEBLOWING", "POLICIES",
     ],
     "CISO": [
         "DASHBOARD", "ASSET_CATALOG", "RISK_REGISTER", "MOC_WORKFLOW",
-        "COMPLIANCE_ENGINE", "AI_ASSISTANT", "VENDOR_PORTAL",
+        "COMPLIANCE_ENGINE", "POLICIES", "AI_ASSISTANT", "VENDOR_PORTAL",
         "INCIDENT_CENTER", "TELEMETRY_HUB", "BILLING",
     ],
     "Asset_Manager": [
@@ -31,8 +37,8 @@ ROLE_NAVIGATION = {
         "INCIDENT_CENTER", "TELEMETRY_HUB",
     ],
     "Compliance_Officer": [
-        "DASHBOARD", "RISK_REGISTER", "COMPLIANCE_ENGINE", "AI_ASSISTANT",
-        "VENDOR_PORTAL", "INCIDENT_CENTER",
+        "DASHBOARD", "RISK_REGISTER", "COMPLIANCE_ENGINE", "POLICIES",
+        "WHISTLEBLOWING", "AI_ASSISTANT", "VENDOR_PORTAL", "INCIDENT_CENTER",
     ],
     "CNC_Auditor": [
         "AUDITOR_DASHBOARD", "COMPLIANCE_ENGINE",
@@ -46,6 +52,8 @@ PAGE_LABELS_PT = {
     "RISK_REGISTER": "Registo de Riscos",
     "MOC_WORKFLOW": "Gestão de Mudanças (MOC)",
     "COMPLIANCE_ENGINE": "Motor de Conformidade",
+    "POLICIES": "Políticas",
+    "WHISTLEBLOWING": "Canal de Denúncias",
     "AI_ASSISTANT": "Assistente de IA",
     "VENDOR_PORTAL": "Portal de Fornecedores (TPRM)",
     "INCIDENT_CENTER": "Centro de Incidentes",
@@ -141,10 +149,12 @@ def render_current_page():
         dashboard,
         incident_center,
         moc_workflow,
+        policies,
         risk_register,
         telemetry_hub,
         user_management,
         vendor_portal,
+        whistleblowing,
     )
 
     dispatch = {
@@ -154,6 +164,8 @@ def render_current_page():
         "RISK_REGISTER": risk_register.render,
         "MOC_WORKFLOW": moc_workflow.render,
         "COMPLIANCE_ENGINE": compliance_engine.render,
+        "POLICIES": policies.render,
+        "WHISTLEBLOWING": whistleblowing.render,
         "AI_ASSISTANT": ai_assistant.render,
         "VENDOR_PORTAL": vendor_portal.render,
         "INCIDENT_CENTER": incident_center.render,
