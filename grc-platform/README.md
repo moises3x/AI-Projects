@@ -120,6 +120,25 @@ grc-platform/
    python -m control_plane.create_staff admin@makelaelite.com "Nome" Platform_Admin
    ```
 
+## Interface layer
+
+- `utils/tema.py` — the app's design system: same graphite palette and
+  components as the public site, so a demo never looks like a different
+  product from the one that was sold.
+- `views/home.py` — **Início**, the system homepage: role-personalised KPI
+  tiles, a "what needs your decision" queue built from live counts, and
+  every module the role can reach as a card with its current numbers.
+- `views/login.py` — three routes, none of which creates an account on the
+  filler's initiative: sign in (password + mandatory TOTP), activate invite,
+  and **request a licence** — the honest equivalent of sign-up, which files
+  a CRM lead and starts a conversation.
+- `views/dashboard.py` — filterable by block, severity and time window;
+  every number drills into the list behind it.
+- `control_plane/admin_app.py` — the sales console: MRR/ARR, renewal and
+  overdue watchlist, kanban funnel, provisioning, per-client licence
+  lifecycle with an audited change history, invoicing, and consented
+  support access.
+
 ## Whistleblowing channel & policies
 
 The channel is a surface of its own because reporters must never need an

@@ -8,12 +8,14 @@ widget or query trick tried to reach them.
 
 import streamlit as st
 
+from utils import tema
+
 RESTRICTED_AUDITOR_PAGES = ["ASSET_EDIT", "RISK_DELETE", "BILLING"]
 
 # Pages each role may navigate to from the sidebar.
 ROLE_NAVIGATION = {
     "Org_Admin": [
-        "DASHBOARD", "USER_MANAGEMENT", "ASSET_CATALOG", "RISK_REGISTER",
+        "HOME", "DASHBOARD", "USER_MANAGEMENT", "ASSET_CATALOG", "RISK_REGISTER",
         "MOC_WORKFLOW", "COMPLIANCE_ENGINE", "POLICIES", "WHISTLEBLOWING",
         "AI_ASSISTANT", "VENDOR_PORTAL", "INCIDENT_CENTER", "TELEMETRY_HUB",
         "BILLING",
@@ -21,23 +23,23 @@ ROLE_NAVIGATION = {
     # Separação de funções: quem trata ética vê o canal e as políticas,
     # e nada da infraestrutura industrial.
     "Ethics_Officer": [
-        "WHISTLEBLOWING", "POLICIES",
+        "HOME", "WHISTLEBLOWING", "POLICIES",
     ],
     "CISO": [
-        "DASHBOARD", "ASSET_CATALOG", "RISK_REGISTER", "MOC_WORKFLOW",
+        "HOME", "DASHBOARD", "ASSET_CATALOG", "RISK_REGISTER", "MOC_WORKFLOW",
         "COMPLIANCE_ENGINE", "POLICIES", "AI_ASSISTANT", "VENDOR_PORTAL",
         "INCIDENT_CENTER", "TELEMETRY_HUB", "BILLING",
     ],
     "Asset_Manager": [
-        "DASHBOARD", "ASSET_CATALOG", "RISK_REGISTER", "MOC_WORKFLOW",
+        "HOME", "DASHBOARD", "ASSET_CATALOG", "RISK_REGISTER", "MOC_WORKFLOW",
         "VENDOR_PORTAL", "TELEMETRY_HUB",
     ],
     "OT_Engineer": [
-        "DASHBOARD", "ASSET_CATALOG", "RISK_REGISTER", "MOC_WORKFLOW",
+        "HOME", "DASHBOARD", "ASSET_CATALOG", "RISK_REGISTER", "MOC_WORKFLOW",
         "INCIDENT_CENTER", "TELEMETRY_HUB",
     ],
     "Compliance_Officer": [
-        "DASHBOARD", "RISK_REGISTER", "COMPLIANCE_ENGINE", "POLICIES",
+        "HOME", "DASHBOARD", "RISK_REGISTER", "COMPLIANCE_ENGINE", "POLICIES",
         "WHISTLEBLOWING", "AI_ASSISTANT", "VENDOR_PORTAL", "INCIDENT_CENTER",
     ],
     "CNC_Auditor": [
@@ -46,6 +48,7 @@ ROLE_NAVIGATION = {
 }
 
 PAGE_LABELS_PT = {
+    "HOME": "Início",
     "DASHBOARD": "Painel Executivo",
     "USER_MANAGEMENT": "Gestão de Utilizadores",
     "ASSET_CATALOG": "Catálogo de Ativos IT/OT",
@@ -138,10 +141,12 @@ def render_current_page():
         login.render()
         return
 
+    tema.aplicar()
     render_sidebar()
 
     from views import (
         ai_assistant,
+        home,
         asset_management,
         auditor_dashboard,
         billing,
@@ -158,6 +163,7 @@ def render_current_page():
     )
 
     dispatch = {
+        "HOME": home.render,
         "DASHBOARD": dashboard.render,
         "USER_MANAGEMENT": user_management.render,
         "ASSET_CATALOG": asset_management.render,
@@ -173,4 +179,4 @@ def render_current_page():
         "BILLING": billing.render,
         "AUDITOR_DASHBOARD": auditor_dashboard.render,
     }
-    dispatch.get(page, dashboard.render)()
+    dispatch.get(page, home.render)()
